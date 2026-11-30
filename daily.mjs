@@ -1,100 +1,109 @@
-export const ACTIVE_DATE = '2026-11-26';
+export const ACTIVE_DATE = '2026-11-30';
 export const DAILY_CONTENT = {
-  '2026-11-26': {
-    title: 'De donderdagse deelcheck',
+  '2026-11-30': {
+    title: 'De winterrapportcode',
     questions: [
       {
         area: 'math',
-        prompt: 'In een doos zitten 14 glanzende sterren. Liam gebruikt er 6. Hoeveel sterren blijven er over?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Ga via 10: splits 6 in 4 en 2. Eerst 14 − 4 = 10, daarna 10 − 2 = 8.',
-        sock: {operator: '-', start: 14, splitTotal: 6, first: 4, second: 2, result: 8, step: '14 − 4 = 10, daarna 10 − 2 = 8.'},
+        prompt: 'Squirtle heeft 7 waterdruppels en krijgt er 5 bij. Hoeveel waterdruppels heeft hij nu?',
+        options: ['12', '11', '13'],
+        correct: '12',
+        explanation: 'Ga via 10: splits 5 in 3 en 2. Eerst 7 + 3 = 10, daarna 10 + 2 = 12.',
+        sock: {operator: '+', start: 7, splitTotal: 5, first: 3, second: 2, result: 12, step: '7 + 3 = 10, daarna 10 + 2 = 12.'},
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'Klaar voor de geefkast',
-        passage: 'Op donderdag sorteert Liam thuis speelgoed voor de geefkast. De rode auto is heel, maar nog vuil. Het dominospel is proper en alle stenen zijn er. De puzzel mist twee stukken. Liam maakt de auto schoon. Daarna legt hij de auto en het dominospel klaar om vrijdag mee te nemen.',
-        prompt: 'Welke twee stukken speelgoed kan Liam meenemen nadat hij klaar is, en waarom?',
-        options: ['De auto en het dominospel, want ze zijn dan proper, heel en volledig.', 'De auto en de puzzel, want vuil speelgoed mag mee.', 'Het dominospel en de puzzel, want ontbrekende stukken zijn niet erg.'],
-        correct: 'De auto en het dominospel, want ze zijn dan proper, heel en volledig.',
-        explanation: 'Je combineert verschillende zinnen: de auto is heel en wordt schoongemaakt; het dominospel is proper en volledig. De puzzel mist stukken.',
+        storyTitle: 'Het winterrapport',
+        listenGroup: 'winterrapport-30-november',
+        listenText: 'Juf Barbara heeft een bericht voor de Fonkelende Feniksen. Binnenkort krijgen de kinderen hun winterrapport. Op dinsdag 8 december of donderdag 10 december kunnen ouders naar school komen. Elk gesprek duurt een kwartier. Het eerste gesprek begint om vier uur. Tijdens het gesprek bekijken ouders samen met de juf wat al goed gaat en wat hun kind nog kan oefenen.',
+        prompt: 'Waarom komen de ouders naar school?',
+        options: ['Om het winterrapport te bespreken en samen naar Liams leren te kijken.', 'Om speelgoed in de klas te verkopen.', 'Om een voetbalwedstrijd tegen de juf te spelen.'],
+        correct: 'Om het winterrapport te bespreken en samen naar Liams leren te kijken.',
+        explanation: 'Je combineert het begin en het einde van het bericht: de ouders krijgen het winterrapport en bespreken met de juf wat goed gaat en wat Liam nog kan oefenen.',
         challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Twee benen van een hoek komen samen in één punt. Hoe heet dat punt?',
-        options: ['het hoekpunt', 'het lijnstuk', 'de rechte'],
-        correct: 'het hoekpunt',
-        explanation: 'Een hoek heeft twee benen. De plaats waar die benen samenkomen, heet het hoekpunt.'
+        storyTitle: 'Het winterrapport',
+        listenGroup: 'winterrapport-30-november',
+        prompt: 'Welke klok toont wanneer het eerste gesprek begint?',
+        options: ['16:00', '16:30', '17:00'],
+        correct: '16:00',
+        explanation: 'Vier uur in de namiddag is 16.00 uur.',
+        clockOptions: {
+          '16:00': {hour: 16, minute: 0, label: 'vier uur'},
+          '16:30': {hour: 16, minute: 30, label: 'halfvijf'},
+          '17:00': {hour: 17, minute: 0, label: 'vijf uur'}
+        }
       },
       {
         area: 'math',
-        prompt: 'Liam verdeelt 14 kaartjes in eerlijke groepjes van 2. Hoeveel groepjes krijgt hij?',
-        options: ['7', '6', '8'],
-        correct: '7',
-        explanation: 'Je maakt 7 groepjes van telkens 2 kaartjes. De passende deelsom is 14 : 2 = 7. Het quotiënt is 7.',
+        prompt: 'Liam legt 6 groepjes van 2 rapportstickers klaar. Hoeveel stickers zijn dat samen?',
+        options: ['12', '10', '14'],
+        correct: '12',
+        explanation: 'Je ziet 6 groepjes van telkens 2 stickers. Met herhaald optellen is dat 2 + 2 + 2 + 2 + 2 + 2 = 12. De passende maalsom is 6 × 2 = 12; het product is 12.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord past in de zin? “Pikachu wacht op het school___.”',
-        options: ['plein', 'plijn', 'pleyn'],
-        correct: 'plein',
-        explanation: 'Je schrijft plein met ei.'
+        storyTitle: 'Het winterrapport',
+        listenGroup: 'winterrapport-30-november',
+        type: 'text',
+        prompt: 'Op welke dag en datum is de eerste dag van het oudercontact? Typ de dag en de datum.',
+        accepted: ['dinsdag 8 december', 'dinsdag 8 december 2026', 'dinsdag 08 december', 'dinsdag 8/12', 'dinsdag 08/12'],
+        correct: 'dinsdag 8 december',
+        explanation: 'In het bericht hoor je eerst dinsdag 8 december en daarna donderdag 10 december.'
       },
       {
         area: 'explore',
-        prompt: 'De energiekaartjes liggen in dit patroon: geel, blauw, blauw, geel, blauw, blauw, ... Welke kleur komt nu?',
-        options: ['geel', 'blauw', 'rood'],
-        correct: 'geel',
-        explanation: 'Het stukje geel, blauw, blauw herhaalt zich. Na de tweede blauwe kaart begint het patroon opnieuw met geel.'
+        prompt: 'Twee rechte lijnen kruisen elkaar zoals een plusteken en maken vier rechte hoeken. Hoe heten die lijnen?',
+        options: ['loodrecht snijdende lijnen', 'evenwijdige lijnen', 'gebogen lijnen'],
+        correct: 'loodrecht snijdende lijnen',
+        explanation: 'Loodrecht snijdende lijnen kruisen elkaar en vormen rechte hoeken, zoals bij een plusteken.'
       },
       {
         area: 'math',
-        prompt: 'Kevin De Bruyne legt 12 oefenkegels neer en zet er nog 5 bij. Hoeveel kegels staan er samen?',
-        options: ['17', '16', '18'],
-        correct: '17',
-        explanation: 'Je telt 5 bij 12: 12 + 5 = 17. Je hoeft geen voetbalfeitjes te kennen om dit uit te rekenen.'
+        prompt: 'Cristiano Ronaldo heeft 9 trainingshesjes. Hoeveel hesjes moet hij erbij leggen om er 16 te hebben?',
+        options: ['7', '6', '8'],
+        correct: '7',
+        explanation: 'Zoek het ontbrekende getal: 9 + ? = 16. Eerst 1 erbij tot 10 en daarna nog 6; samen is dat 7.'
       },
       {
         area: 'language',
-        storyTitle: 'Klaar voor de geefkast',
-        passage: 'Op donderdag sorteert Liam thuis speelgoed voor de geefkast. De rode auto is heel, maar nog vuil. Het dominospel is proper en alle stenen zijn er. De puzzel mist twee stukken. Liam maakt de auto schoon. Daarna legt hij de auto en het dominospel klaar om vrijdag mee te nemen.',
-        prompt: 'Wat doet Liam vlak voordat hij de auto en het dominospel klaarlegt?',
-        options: ['Hij maakt de auto schoon.', 'Hij haalt twee stukken uit de puzzel.', 'Hij maakt het dominospel vuil.'],
-        correct: 'Hij maakt de auto schoon.',
-        explanation: 'In de tekst staat eerst dat Liam de auto schoonmaakt. Pas daarna legt hij de auto en het dominospel klaar.'
+        prompt: 'Welk woord past in de zin? “Na school eet Liam een kom ___.”',
+        options: ['rijst', 'reist', 'rijsd'],
+        correct: 'rijst',
+        explanation: 'Rijst is eten en schrijf je met ij en met st op het einde.'
       },
       {
         area: 'explore',
-        prompt: 'Op de bovenste, middelste en onderste plank ligt telkens één ding: een bal, een boek en een puzzel. Het boek ligt in het midden. De puzzel ligt niet bovenaan. Waar ligt de bal?',
-        options: ['op de bovenste plank', 'op de middelste plank', 'op de onderste plank'],
-        correct: 'op de bovenste plank',
-        explanation: 'Het boek ligt al in het midden. De puzzel ligt niet bovenaan, dus die ligt onderaan. Dan blijft de bovenste plank over voor de bal.',
+        prompt: 'In de rode, blauwe en groene map zit telkens één blad: rekenen, taal en slim ontdekken. Taal zit in de blauwe map. Rekenen zit niet in de rode map. Welk blad zit in de rode map?',
+        options: ['slim ontdekken', 'taal', 'rekenen'],
+        correct: 'slim ontdekken',
+        explanation: 'Taal zit al in de blauwe map. Rekenen kan niet rood zijn, dus rekenen zit groen. Dan blijft slim ontdekken over voor de rode map.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Welk getal ontbreekt? ? − 4 = 10',
-        options: ['14', '13', '15'],
-        correct: '14',
-        explanation: 'Denk omgekeerd: 10 + 4 = 14. Controleer: 14 − 4 = 10.'
+        prompt: 'Welke rij staat van klein naar groot?',
+        options: ['13, 15, 18', '18, 15, 13', '15, 13, 18'],
+        correct: '13, 15, 18',
+        explanation: 'Van klein naar groot begin je met 13, daarna komt 15 en als laatste 18.'
       },
       {
         area: 'language',
-        prompt: 'Welke combinatie bevat het juiste lidwoord en meervoud?',
-        options: ['het spel – de spellen', 'de spel – de spels', 'het spelen – de spel'],
-        correct: 'het spel – de spellen',
-        explanation: 'Spel is een zelfstandig naamwoord. Je zegt het spel en in het meervoud de spellen.'
+        prompt: 'Welke combinatie bevat een zelfstandig naamwoord met het juiste lidwoord en meervoud?',
+        options: ['het rapport – de rapporten', 'de rapport – de rapporten', 'het leren – de leers'],
+        correct: 'het rapport – de rapporten',
+        explanation: 'Rapport is een zelfstandig naamwoord. Je zegt het rapport en in het meervoud de rapporten.'
       },
       {
         area: 'explore',
-        prompt: 'Een bekertje water staat buiten en bevriest tijdens een koude nacht. Wat gebeurt er met het water?',
-        options: ['Het wordt vast ijs.', 'Het wordt warm gas.', 'Het verandert in zand.'],
-        correct: 'Het wordt vast ijs.',
-        explanation: 'Als water bevriest, verandert het van vloeibaar water in vast ijs.'
+        prompt: 'Een dun laagje ijs smelt wanneer het binnen warm wordt. Wat krijg je dan?',
+        options: ['vloeibaar water', 'droog zand', 'koude rook'],
+        correct: 'vloeibaar water',
+        explanation: 'Door warmte smelt vast ijs en wordt het weer vloeibaar water.'
       }
     ]
   }
