@@ -1,109 +1,98 @@
-export const ACTIVE_DATE = '2026-12-03';
+export const ACTIVE_DATE = '2026-12-04';
 export const DAILY_CONTENT = {
-  '2026-12-03': {
-    title: 'De groene speelplaats',
+  '2026-12-04': {
+    title: 'De pakjesroute',
     questions: [
       {
         area: 'math',
-        prompt: 'In de moestuin staan 16 kleine plantjes. 8 plantjes gaan naar een andere bak. Hoeveel plantjes blijven staan?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Ga via 10: splits 8 in 6 en 2. Eerst 16 − 6 = 10, daarna 10 − 2 = 8.',
-        sock: {operator: '-', start: 16, splitTotal: 8, first: 6, second: 2, result: 8, step: '16 − 6 = 10, daarna 10 − 2 = 8.'},
+        prompt: 'In de mand liggen 9 pakjes. Er komen 7 pakjes bij. Hoeveel pakjes liggen er nu in de mand?',
+        options: ['16', '15', '17'],
+        correct: '16',
+        explanation: 'Ga via 10: splits 7 in 1 en 6. Eerst 9 + 1 = 10, daarna 10 + 6 = 16.',
+        sock: {operator: '+', start: 9, splitTotal: 7, first: 1, second: 6, result: 16, step: '9 + 1 = 10, daarna 10 + 6 = 16.'},
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'Dromen voor de speelplaats',
-        listenGroup: 'leerlingenraad-3-december',
-        listenText: 'Op maandag 30 november kwam de leerlingenraad samen. De kinderen dachten na over een fijnere school. Ze dromen van een groene speelplaats met bloemen, planten en een moestuin. Misschien kunnen ze later soep maken met groenten uit de eigen oogst. Ook een muziekspeelplaats en extra materiaal voor de Plaza staan op hun wenslijst. Om halfvier vertelt Liam thuis welk plan hij het leukste vindt.',
-        prompt: 'Waarom willen de leerlingen een moestuin aanleggen?',
-        options: ['Om groenten te kweken en er misschien later soep van te maken.', 'Om er voetballen onder de grond te verstoppen.', 'Om alle bloemen en planten weg te halen.'],
-        correct: 'Om groenten te kweken en er misschien later soep van te maken.',
-        explanation: 'Je combineert twee stukjes uit het bericht: in de moestuin groeien groenten en met die eigen oogst kan later soep worden gemaakt.',
+        storyTitle: 'De blauwe mand',
+        passage: 'Op vrijdag 4 december maken Liam en Noor een verrassing. Eerst stoppen ze een tekening in een rode envelop. Daarna kleven ze drie sterren op de envelop. Ten slotte leggen ze de envelop in de blauwe mand naast de klasdeur.',
+        prompt: 'Wat doen Liam en Noor nadat de tekening in de envelop zit, en waar leggen ze de envelop daarna?',
+        options: ['Ze kleven sterren en leggen de envelop in de blauwe mand.', 'Ze kleuren een boek en leggen het op de vensterbank.', 'Ze halen de tekening eruit en leggen de envelop in hun boekentas.'],
+        correct: 'Ze kleven sterren en leggen de envelop in de blauwe mand.',
+        explanation: 'Je combineert de volgorde en de plaats uit de tekst: na de tekening komen de sterren, daarna gaat de envelop in de blauwe mand.',
         challenge: true
       },
       {
         area: 'explore',
-        storyTitle: 'Dromen voor de speelplaats',
-        listenGroup: 'leerlingenraad-3-december',
-        prompt: 'Welke klok toont wanneer Liam thuis over zijn favoriete plan vertelt?',
-        options: ['15:30', '15:00', '16:30'],
-        correct: '15:30',
-        explanation: 'Halfvier is een halfuur vóór vier uur. Dat is 15.30 uur.',
-        clockOptions: {
-          '15:30': {hour: 15, minute: 30, label: 'halfvier'},
-          '15:00': {hour: 15, minute: 0, label: 'drie uur'},
-          '16:30': {hour: 16, minute: 30, label: 'halfvijf'}
-        }
+        prompt: 'Twee lijnstukken komen samen en vormen een hoek. Hoe heten het punt waar ze samenkomen en de twee lijnstukken?',
+        options: ['het hoekpunt en de benen', 'het middelpunt en de bogen', 'het beginpunt en de cirkels'],
+        correct: 'het hoekpunt en de benen',
+        explanation: 'Het punt van een hoek heet het hoekpunt. De twee lijnstukken die daar samenkomen, heten de benen.'
       },
       {
         area: 'math',
-        prompt: 'Er zijn 16 zaadzakjes. De kinderen leggen ze eerlijk in groepjes van 2. Hoeveel groepjes maken ze?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Je verdeelt 16 zakjes in 8 eerlijke groepjes van telkens 2. De passende deelsom is 16 : 2 = 8. Het quotiënt is 8.',
+        prompt: 'Er liggen 18 belletjes in paren van 2. Hoeveel paren zijn er? Vul de passende maalsom aan: ? × 2 = 18.',
+        options: ['9', '8', '10'],
+        correct: '9',
+        explanation: 'Je maakt 9 gelijke paren met telkens 2 belletjes. Dat zijn 9 groepjes van 2: 9 × 2 = 18. De ontbrekende factor is 9.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Dromen voor de speelplaats',
-        listenGroup: 'leerlingenraad-3-december',
-        type: 'text',
-        prompt: 'Op welke dag en datum kwam de leerlingenraad samen? Typ de dag en de datum.',
-        accepted: ['maandag 30 november', 'maandag 30 november 2026', 'maandag 30/11', 'maandag 30-11', 'maandag 30 11'],
-        correct: 'maandag 30 november',
-        explanation: 'De eerste zin van het luisterbericht zegt: op maandag 30 november kwam de leerlingenraad samen.'
+        prompt: 'Welk woord past juist? “De kinderen staan in een nette ___ voor de blauwe mand.”',
+        options: ['rij', 'rei', 'rj'],
+        correct: 'rij',
+        explanation: 'Een rij van mensen schrijf je met ij.'
       },
       {
         area: 'explore',
-        prompt: 'Twee rechte tuinpaden kruisen elkaar zoals een plusteken en maken vier rechte hoeken. Hoe heten die lijnen?',
-        options: ['loodrecht snijdende lijnen', 'evenwijdige lijnen', 'gebogen lijnen'],
-        correct: 'loodrecht snijdende lijnen',
-        explanation: 'Loodrecht snijdende lijnen kruisen elkaar en vormen rechte hoeken, zoals bij een plusteken.'
+        prompt: 'Het knutselen begint om 15.20 uur en duurt 20 minuten. Wanneer is het klaar?',
+        options: ['15.40 uur', '15.30 uur', '16.20 uur'],
+        correct: '15.40 uur',
+        explanation: 'Tel 20 minuten bij 15.20 uur. Dan kom je uit op 15.40 uur.'
       },
       {
         area: 'math',
-        prompt: 'Kylian Mbappé zet 11 oefenkegels klaar. Hoeveel kegels moet hij erbij zetten om er 18 te hebben?',
-        options: ['7', '6', '8'],
-        correct: '7',
-        explanation: 'Zoek het ontbrekende getal: 11 + ? = 18. Van 11 naar 18 zijn 7 stappen.'
+        prompt: 'Lionel Messi heeft 14 voetbalstickers. Hij geeft er 5 weg. Hoeveel stickers houdt hij over?',
+        options: ['9', '8', '10'],
+        correct: '9',
+        explanation: 'Ga via 10: splits 5 in 4 en 1. Eerst 14 − 4 = 10, daarna 10 − 1 = 9.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “Op het groene ___ klinkt straks muziek.”',
-        options: ['plein', 'plijn', 'pein'],
-        correct: 'plein',
-        explanation: 'Je schrijft plein met ei. Een plein is een open plaats.'
+        prompt: 'Welk woord is een zelfstandig naamwoord?',
+        options: ['pakje', 'dragen', 'rood'],
+        correct: 'pakje',
+        explanation: 'Een pakje is een ding en dus een zelfstandig naamwoord. Dragen is een werkwoord en rood is een eigenschap.'
       },
       {
         area: 'explore',
-        prompt: 'Op het plan ligt de muziekhoek ten noorden van de moestuin. De Plaza ligt ten oosten van de moestuin. Liam gaat van de moestuin naar de muziekhoek, terug naar de moestuin en dan naar het oosten. Waar eindigt hij?',
-        options: ['bij de Plaza', 'bij de muziekhoek', 'ten westen van de moestuin'],
-        correct: 'bij de Plaza',
-        explanation: 'Eerst gaat Liam naar het noorden en daarna terug naar zijn startpunt. Vanuit de moestuin gaat hij vervolgens naar het oosten. Daar ligt de Plaza.',
+        prompt: 'Vandaag is het vrijdag 4 december. Welke dag en datum is het twee dagen later?',
+        options: ['zondag 6 december', 'zaterdag 5 december', 'maandag 7 december'],
+        correct: 'zondag 6 december',
+        explanation: 'Eén dag later is het zaterdag 5 december. Nog één dag later is het zondag 6 december.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Pikachu heeft 1 volle doos met 10 energiekaartjes en nog 6 losse kaartjes. Hoeveel kaartjes heeft hij samen?',
-        options: ['16', '61', '10'],
-        correct: '16',
-        explanation: 'Eén tiental en 6 eenheden vormen samen het getal 16.'
+        prompt: 'Pikachu heeft 1 vol tiental energiekaartjes en nog 8 losse kaartjes. Welk getal hoort daarbij?',
+        options: ['18', '81', '10'],
+        correct: '18',
+        explanation: 'Eén tiental is 10. Met 8 losse eenheden erbij krijg je 10 + 8 = 18.'
       },
       {
         area: 'language',
-        prompt: 'Welke twee woorden zijn allebei zelfstandige naamwoorden?',
-        options: ['bloem en tuin', 'groen en mooi', 'groeien en zingen'],
-        correct: 'bloem en tuin',
-        explanation: 'Een bloem is een plant en een tuin is een plaats. Het zijn zelfstandige naamwoorden. Groen en mooi zijn eigenschappen; groeien en zingen zijn werkwoorden.'
+        prompt: 'Welk vraagwoord past? “___ lacht Noor om de tekening van het piepkleine pipimonster?”',
+        options: ['Waarom', 'Waar', 'Wie'],
+        correct: 'Waarom',
+        explanation: 'Je vraagt naar de reden waarom Noor lacht. Daarom gebruik je het vraagwoord waarom.'
       },
       {
         area: 'explore',
-        prompt: 'Welke keuze helpt een jong plantje het best groeien?',
-        options: ['water en voldoende licht geven', 'het elke dag in een donkere kast zetten', 'de wortels telkens uit de grond trekken'],
-        correct: 'water en voldoende licht geven',
-        explanation: 'Een plantje heeft onder andere water en licht nodig om gezond te kunnen groeien.'
+        prompt: 'Een papieren tekening moet droog blijven in de regen. Welke buitenste laag beschermt het best?',
+        options: ['een gesloten plastic hoes', 'een vel keukenpapier', 'een open stoffen zak'],
+        correct: 'een gesloten plastic hoes',
+        explanation: 'Een gesloten plastic hoes laat regenwater niet bij de papieren tekening komen.'
       }
     ]
   }
