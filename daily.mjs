@@ -1,98 +1,98 @@
-export const ACTIVE_DATE = '2026-12-04';
+export const ACTIVE_DATE = '2026-12-05';
 export const DAILY_CONTENT = {
-  '2026-12-04': {
-    title: 'De pakjesroute',
+  '2026-12-05': {
+    title: 'De schoenencode',
     questions: [
       {
         area: 'math',
-        prompt: 'In de mand liggen 9 pakjes. Er komen 7 pakjes bij. Hoeveel pakjes liggen er nu in de mand?',
-        options: ['16', '15', '17'],
-        correct: '16',
-        explanation: 'Ga via 10: splits 7 in 1 en 6. Eerst 9 + 1 = 10, daarna 10 + 6 = 16.',
-        sock: {operator: '+', start: 9, splitTotal: 7, first: 1, second: 6, result: 16, step: '9 + 1 = 10, daarna 10 + 6 = 16.'},
+        prompt: 'Er liggen 13 mandarijnen in een mand. Liam legt er 6 bij de schoenen. Hoeveel mandarijnen blijven in de mand?',
+        options: ['7', '6', '8'],
+        correct: '7',
+        explanation: 'Ga via 10: splits 6 in 3 en 3. Eerst 13 − 3 = 10, daarna 10 − 3 = 7.',
+        sock: {operator: '-', start: 13, splitTotal: 6, first: 3, second: 3, result: 7, step: '13 − 3 = 10, daarna 10 − 3 = 7.'},
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'De blauwe mand',
-        passage: 'Op vrijdag 4 december maken Liam en Noor een verrassing. Eerst stoppen ze een tekening in een rode envelop. Daarna kleven ze drie sterren op de envelop. Ten slotte leggen ze de envelop in de blauwe mand naast de klasdeur.',
-        prompt: 'Wat doen Liam en Noor nadat de tekening in de envelop zit, en waar leggen ze de envelop daarna?',
-        options: ['Ze kleven sterren en leggen de envelop in de blauwe mand.', 'Ze kleuren een boek en leggen het op de vensterbank.', 'Ze halen de tekening eruit en leggen de envelop in hun boekentas.'],
-        correct: 'Ze kleven sterren en leggen de envelop in de blauwe mand.',
-        explanation: 'Je combineert de volgorde en de plaats uit de tekst: na de tekening komen de sterren, daarna gaat de envelop in de blauwe mand.',
-        challenge: true
+        prompt: 'Welk woord past juist? “Liam zet zijn schoen op het ___.”',
+        options: ['plein', 'plijn', 'pleyn'],
+        correct: 'plein',
+        explanation: 'Het woord plein schrijf je met ei.'
       },
       {
         area: 'explore',
-        prompt: 'Twee lijnstukken komen samen en vormen een hoek. Hoe heten het punt waar ze samenkomen en de twee lijnstukken?',
-        options: ['het hoekpunt en de benen', 'het middelpunt en de bogen', 'het beginpunt en de cirkels'],
-        correct: 'het hoekpunt en de benen',
-        explanation: 'Het punt van een hoek heet het hoekpunt. De twee lijnstukken die daar samenkomen, heten de benen.'
+        prompt: 'Op drie treden staan een schoen, een wortel en een tekening. De wortel staat hoger dan de schoen. De tekening staat lager dan de schoen. Wat staat op de middelste trede?',
+        options: ['de schoen', 'de wortel', 'de tekening'],
+        correct: 'de schoen',
+        explanation: 'De wortel staat boven de schoen en de tekening eronder. De schoen moet dus in het midden staan.'
       },
       {
         area: 'math',
-        prompt: 'Er liggen 18 belletjes in paren van 2. Hoeveel paren zijn er? Vul de passende maalsom aan: ? × 2 = 18.',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Je maakt 9 gelijke paren met telkens 2 belletjes. Dat zijn 9 groepjes van 2: 9 × 2 = 18. De ontbrekende factor is 9.',
+        prompt: 'Er zijn 20 chocolademunten. Liam stopt telkens 2 munten in één zakje. Hoeveel zakjes vult hij? Kies de passende deelsom: 20 : 2 = ?',
+        options: ['10', '8', '12'],
+        correct: '10',
+        explanation: 'Je verdeelt 20 munten in groepjes van 2. Dat geeft 10 gelijke groepjes: 20 : 2 = 10.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “De kinderen staan in een nette ___ voor de blauwe mand.”',
-        options: ['rij', 'rei', 'rj'],
-        correct: 'rij',
-        explanation: 'Een rij van mensen schrijf je met ij.'
+        storyTitle: 'Een briefje van Noor',
+        passage: 'Dag Liam, kom zaterdag om 14 uur naar mijn huis om een schoen te versieren. Breng een rode stift mee. Mijn papa zet warme chocomelk klaar. Groetjes, Noor.',
+        prompt: 'Wie stuurde het briefje, en wat moet Liam zelf meebrengen?',
+        options: ['Noor stuurde het; Liam brengt een rode stift mee.', 'Noors papa stuurde het; Liam brengt chocomelk mee.', 'Liam stuurde het; Noor brengt een schoen mee.'],
+        correct: 'Noor stuurde het; Liam brengt een rode stift mee.',
+        explanation: 'Kijk naar de groet voor de zender: Noor. In de boodschap staat dat Liam een rode stift moet meebrengen.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Het knutselen begint om 15.20 uur en duurt 20 minuten. Wanneer is het klaar?',
-        options: ['15.40 uur', '15.30 uur', '16.20 uur'],
-        correct: '15.40 uur',
-        explanation: 'Tel 20 minuten bij 15.20 uur. Dan kom je uit op 15.40 uur.'
+        prompt: 'Het versieren begint om 14.00 uur en duurt een halfuur. Wanneer zijn Liam en Noor klaar?',
+        options: ['14.30 uur', '14.15 uur', '15.00 uur'],
+        correct: '14.30 uur',
+        explanation: 'Een halfuur is 30 minuten. Dertig minuten na 14.00 uur is het 14.30 uur.'
       },
       {
         area: 'math',
-        prompt: 'Lionel Messi heeft 14 voetbalstickers. Hij geeft er 5 weg. Hoeveel stickers houdt hij over?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Ga via 10: splits 5 in 4 en 1. Eerst 14 − 4 = 10, daarna 10 − 1 = 9.'
+        prompt: 'Kevin De Bruyne zet 15 oefenkegels klaar. Hij haalt er 4 weg. Hoeveel kegels blijven staan?',
+        options: ['11', '10', '12'],
+        correct: '11',
+        explanation: 'Reken 15 − 4. Vier stappen terug vanaf 15 geven 14, 13, 12, 11. Er blijven 11 kegels staan.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is een zelfstandig naamwoord?',
-        options: ['pakje', 'dragen', 'rood'],
-        correct: 'pakje',
-        explanation: 'Een pakje is een ding en dus een zelfstandig naamwoord. Dragen is een werkwoord en rood is een eigenschap.'
+        prompt: 'Welke keuze bevat een zelfstandig naamwoord met het juiste lidwoord en meervoud?',
+        options: ['de schoen – de schoenen', 'het lopen – de lopensen', 'de rood – de roden'],
+        correct: 'de schoen – de schoenen',
+        explanation: 'Een schoen is een ding en dus een zelfstandig naamwoord. Het lidwoord is de en het meervoud is schoenen.'
       },
       {
         area: 'explore',
-        prompt: 'Vandaag is het vrijdag 4 december. Welke dag en datum is het twee dagen later?',
-        options: ['zondag 6 december', 'zaterdag 5 december', 'maandag 7 december'],
-        correct: 'zondag 6 december',
-        explanation: 'Eén dag later is het zaterdag 5 december. Nog één dag later is het zondag 6 december.',
+        prompt: 'Miraidon kijkt naar het noorden. Het draait eerst naar rechts en daarna nog eens naar rechts. Naar welke richting kijkt het nu?',
+        options: ['het zuiden', 'het oosten', 'het westen'],
+        correct: 'het zuiden',
+        explanation: 'Eerst draai je van noord naar oost. Nog een draai naar rechts brengt je van oost naar zuid.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Pikachu heeft 1 vol tiental energiekaartjes en nog 8 losse kaartjes. Welk getal hoort daarbij?',
-        options: ['18', '81', '10'],
-        correct: '18',
-        explanation: 'Eén tiental is 10. Met 8 losse eenheden erbij krijg je 10 + 8 = 18.'
+        prompt: 'In een doos zitten 1 tiental pepernoten en nog 9 losse pepernoten. Hoeveel pepernoten zijn dat samen?',
+        options: ['19', '91', '10'],
+        correct: '19',
+        explanation: 'Eén tiental is 10. Met 9 losse eenheden erbij krijg je 10 + 9 = 19.'
       },
       {
         area: 'language',
-        prompt: 'Welk vraagwoord past? “___ lacht Noor om de tekening van het piepkleine pipimonster?”',
-        options: ['Waarom', 'Waar', 'Wie'],
-        correct: 'Waarom',
-        explanation: 'Je vraagt naar de reden waarom Noor lacht. Daarom gebruik je het vraagwoord waarom.'
+        prompt: 'Welk woord past juist? “Het is ___ om de schoen klaar te zetten.”',
+        options: ['tijd', 'teid', 'tijt'],
+        correct: 'tijd',
+        explanation: 'Het woord tijd schrijf je met ij.'
       },
       {
         area: 'explore',
-        prompt: 'Een papieren tekening moet droog blijven in de regen. Welke buitenste laag beschermt het best?',
-        options: ['een gesloten plastic hoes', 'een vel keukenpapier', 'een open stoffen zak'],
-        correct: 'een gesloten plastic hoes',
-        explanation: 'Een gesloten plastic hoes laat regenwater niet bij de papieren tekening komen.'
+        prompt: 'Een klein lampje moet door een materiaal heen schijnen. Welk materiaal laat het licht het best door?',
+        options: ['helder glas', 'dik karton', 'een wollen muts'],
+        correct: 'helder glas',
+        explanation: 'Helder glas laat veel licht door. Dik karton en wol houden het licht grotendeels tegen.'
       }
     ]
   }
