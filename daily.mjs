@@ -1,98 +1,98 @@
-export const ACTIVE_DATE = '2026-12-05';
+export const ACTIVE_DATE = '2026-12-06';
 export const DAILY_CONTENT = {
-  '2026-12-05': {
-    title: 'De schoenencode',
+  '2026-12-06': {
+    title: 'De rode mijterroute',
     questions: [
       {
         area: 'math',
-        prompt: 'Er liggen 13 mandarijnen in een mand. Liam legt er 6 bij de schoenen. Hoeveel mandarijnen blijven in de mand?',
-        options: ['7', '6', '8'],
-        correct: '7',
-        explanation: 'Ga via 10: splits 6 in 3 en 3. Eerst 13 − 3 = 10, daarna 10 − 3 = 7.',
-        sock: {operator: '-', start: 13, splitTotal: 6, first: 3, second: 3, result: 7, step: '13 − 3 = 10, daarna 10 − 3 = 7.'},
+        prompt: 'In een mand liggen 6 kleine boekjes. De Sint legt er 8 boekjes bij. Hoeveel boekjes liggen er nu?',
+        options: ['14', '13', '15'],
+        correct: '14',
+        explanation: 'Ga via 10: splits 8 in 4 en 4. Eerst 6 + 4 = 10, daarna 10 + 4 = 14.',
+        sock: {operator: '+', start: 6, splitTotal: 8, first: 4, second: 4, result: 14, step: '6 + 4 = 10, daarna 10 + 4 = 14.'},
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “Liam zet zijn schoen op het ___.”',
-        options: ['plein', 'plijn', 'pleyn'],
-        correct: 'plein',
-        explanation: 'Het woord plein schrijf je met ei.'
+        prompt: 'Welk woord past juist? “Het koude ___ smelt in de warme kamer.”',
+        options: ['ijs', 'eis', 'eys'],
+        correct: 'ijs',
+        explanation: 'Bevroren water heet ijs. Dat woord schrijf je met ij.'
       },
       {
         area: 'explore',
-        prompt: 'Op drie treden staan een schoen, een wortel en een tekening. De wortel staat hoger dan de schoen. De tekening staat lager dan de schoen. Wat staat op de middelste trede?',
-        options: ['de schoen', 'de wortel', 'de tekening'],
-        correct: 'de schoen',
-        explanation: 'De wortel staat boven de schoen en de tekening eronder. De schoen moet dus in het midden staan.'
+        prompt: 'Welke vorm heeft geen rechte zijden en geen hoekpunten?',
+        options: ['een cirkel', 'een vierkant', 'een driehoek'],
+        correct: 'een cirkel',
+        explanation: 'De rand van een cirkel is helemaal gebogen. Een cirkel heeft geen rechte zijden en geen hoekpunten.'
       },
       {
         area: 'math',
-        prompt: 'Er zijn 20 chocolademunten. Liam stopt telkens 2 munten in één zakje. Hoeveel zakjes vult hij? Kies de passende deelsom: 20 : 2 = ?',
-        options: ['10', '8', '12'],
+        prompt: 'Pikachu maakt 5 sprongen van telkens 2 vakjes. Het begint bij 0. Op welk getal komt het? Kies de passende maalsom: 5 × 2 = ?',
+        options: ['10', '7', '12'],
         correct: '10',
-        explanation: 'Je verdeelt 20 munten in groepjes van 2. Dat geeft 10 gelijke groepjes: 20 : 2 = 10.',
+        explanation: 'Vijf sprongen van 2 geven 2, 4, 6, 8, 10. Dat zijn 5 groepjes van 2: 5 × 2 = 10.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Een briefje van Noor',
-        passage: 'Dag Liam, kom zaterdag om 14 uur naar mijn huis om een schoen te versieren. Breng een rode stift mee. Mijn papa zet warme chocomelk klaar. Groetjes, Noor.',
-        prompt: 'Wie stuurde het briefje, en wat moet Liam zelf meebrengen?',
-        options: ['Noor stuurde het; Liam brengt een rode stift mee.', 'Noors papa stuurde het; Liam brengt chocomelk mee.', 'Liam stuurde het; Noor brengt een schoen mee.'],
-        correct: 'Noor stuurde het; Liam brengt een rode stift mee.',
-        explanation: 'Kijk naar de groet voor de zender: Noor. In de boodschap staat dat Liam een rode stift moet meebrengen.',
+        storyTitle: 'Het briefje bij de mijter',
+        passage: 'Beste Liam, deze verrassing is voor jou. Zet eerst het prentenboek in de kast. Leg daarna de rode stift in de tekenlade. Dan kun je de kleine doos onder de stoel openen. Groetjes van de Sint.',
+        prompt: 'Voor wie is de boodschap, en wat moet die persoon als eerste doen?',
+        options: ['Voor Liam; hij zet eerst het prentenboek in de kast.', 'Voor de Sint; hij opent eerst de doos.', 'Voor juf Barbara; zij legt eerst de stift onder de stoel.'],
+        correct: 'Voor Liam; hij zet eerst het prentenboek in de kast.',
+        explanation: 'De ontvanger staat bovenaan: Liam. Het woord eerst toont dat het prentenboek vóór de andere stappen in de kast moet.',
         challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Het versieren begint om 14.00 uur en duurt een halfuur. Wanneer zijn Liam en Noor klaar?',
-        options: ['14.30 uur', '14.15 uur', '15.00 uur'],
-        correct: '14.30 uur',
-        explanation: 'Een halfuur is 30 minuten. Dertig minuten na 14.00 uur is het 14.30 uur.'
+        prompt: 'Twee rechte lijnen blijven overal even ver van elkaar en kruisen nooit. Hoe heten die lijnen?',
+        options: ['evenwijdige lijnen', 'snijdende lijnen', 'gebogen lijnen'],
+        correct: 'evenwijdige lijnen',
+        explanation: 'Evenwijdige lijnen lopen in dezelfde richting, blijven even ver van elkaar en kruisen niet.'
       },
       {
         area: 'math',
-        prompt: 'Kevin De Bruyne zet 15 oefenkegels klaar. Hij haalt er 4 weg. Hoeveel kegels blijven staan?',
-        options: ['11', '10', '12'],
-        correct: '11',
-        explanation: 'Reken 15 − 4. Vier stappen terug vanaf 15 geven 14, 13, 12, 11. Er blijven 11 kegels staan.'
+        prompt: 'Erling Haaland zet 18 oefenkegels klaar. Hij haalt er 6 weg. Hoeveel kegels blijven staan?',
+        options: ['12', '11', '13'],
+        correct: '12',
+        explanation: 'Reken 18 − 6. Zes stappen terug vanaf 18 brengen je bij 12.'
       },
       {
         area: 'language',
-        prompt: 'Welke keuze bevat een zelfstandig naamwoord met het juiste lidwoord en meervoud?',
-        options: ['de schoen – de schoenen', 'het lopen – de lopensen', 'de rood – de roden'],
-        correct: 'de schoen – de schoenen',
-        explanation: 'Een schoen is een ding en dus een zelfstandig naamwoord. Het lidwoord is de en het meervoud is schoenen.'
+        prompt: 'Welk woord is het werkwoord in de zin “Het piepkleine pipimonster danst naast de mijter”?',
+        options: ['danst', 'pipimonster', 'piepkleine'],
+        correct: 'danst',
+        explanation: 'Danst zegt wat het pipimonster doet en is dus het werkwoord. Pipimonster is een zelfstandig naamwoord en piepkleine is een eigenschap.'
       },
       {
         area: 'explore',
-        prompt: 'Miraidon kijkt naar het noorden. Het draait eerst naar rechts en daarna nog eens naar rechts. Naar welke richting kijkt het nu?',
-        options: ['het zuiden', 'het oosten', 'het westen'],
-        correct: 'het zuiden',
-        explanation: 'Eerst draai je van noord naar oost. Nog een draai naar rechts brengt je van oost naar zuid.',
+        prompt: 'In de rode, blauwe en gele doos zit telkens één ding: een wortel, een bel en een tekening. De bel zit in de blauwe doos. De tekening zit niet in de rode doos. Wat zit in de rode doos?',
+        options: ['de wortel', 'de bel', 'de tekening'],
+        correct: 'de wortel',
+        explanation: 'De bel zit al in blauw. De tekening kan niet in rood en moet dus in geel. Dan blijft voor de rode doos alleen de wortel over.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'In een doos zitten 1 tiental pepernoten en nog 9 losse pepernoten. Hoeveel pepernoten zijn dat samen?',
-        options: ['19', '91', '10'],
-        correct: '19',
-        explanation: 'Eén tiental is 10. Met 9 losse eenheden erbij krijg je 10 + 9 = 19.'
+        prompt: 'Welk getal ontbreekt? ? − 4 = 12',
+        options: ['16', '8', '15'],
+        correct: '16',
+        explanation: 'Denk omgekeerd: 12 + 4 = 16. Controleer daarna: 16 − 4 = 12.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “Het is ___ om de schoen klaar te zetten.”',
-        options: ['tijd', 'teid', 'tijt'],
-        correct: 'tijd',
-        explanation: 'Het woord tijd schrijf je met ij.'
+        prompt: 'Welk woord past juist? “Noor en Aya zijn klaar. ___ leggen de kaarten in de doos.”',
+        options: ['Zij', 'Zei', 'Sei'],
+        correct: 'Zij',
+        explanation: 'Zij verwijst hier naar Noor en Aya. Dat woord schrijf je met ij.'
       },
       {
         area: 'explore',
-        prompt: 'Een klein lampje moet door een materiaal heen schijnen. Welk materiaal laat het licht het best door?',
-        options: ['helder glas', 'dik karton', 'een wollen muts'],
-        correct: 'helder glas',
-        explanation: 'Helder glas laat veel licht door. Dik karton en wol houden het licht grotendeels tegen.'
+        prompt: 'Welk voorwerp wordt het best aangetrokken door een magneet?',
+        options: ['een ijzeren paperclip', 'een houten blokje', 'een wollen sok'],
+        correct: 'een ijzeren paperclip',
+        explanation: 'Een magneet trekt ijzer aan. Een ijzeren paperclip wordt daarom wel aangetrokken, hout en wol niet.'
       }
     ]
   }
