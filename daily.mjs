@@ -1,109 +1,111 @@
-export const ACTIVE_DATE = '2026-12-07';
+export const ACTIVE_DATE = '2026-12-08';
 export const DAILY_CONTENT = {
-  '2026-12-07': {
-    title: 'De winterlichtcode',
+  '2026-12-08': {
+    title: 'De KUUB-korfbalcode',
     questions: [
       {
         area: 'math',
-        prompt: 'Aan een tak hangen 14 lichtjes. 6 lichtjes gaan uit. Hoeveel lichtjes blijven branden?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Ga via 10: splits 6 in 4 en 2. Eerst 14 − 4 = 10, daarna 10 − 2 = 8.',
-        sock: {operator: '-', start: 14, splitTotal: 6, first: 4, second: 2, result: 8, step: '14 − 4 = 10, daarna 10 − 2 = 8.'},
+        prompt: 'In de sporthal liggen 8 oranje ballen. De trainer legt er 7 blauwe ballen bij. Hoeveel ballen liggen er samen?',
+        options: ['15', '14', '16'],
+        correct: '15',
+        explanation: 'Splits 7 in 2 en 5. Eerst 8 + 2 = 10, daarna 10 + 5 = 15. Er liggen 15 ballen samen.',
+        sock: {
+          operator: '+',
+          start: 8,
+          splitTotal: 7,
+          first: 2,
+          second: 5,
+          result: 15,
+          step: '8 + 2 = 10, daarna 10 + 5 = 15.'
+        }
+      },
+      {
+        area: 'language',
+        prompt: 'Welk woord is het werkwoord in de zin “Liam vangt de gele korfbal”?',
+        options: ['vangt', 'Liam', 'gele'],
+        correct: 'vangt',
+        explanation: 'Vangt zegt wat Liam doet en is dus het werkwoord. Liam is een naam en gele vertelt een eigenschap.'
+      },
+      {
+        area: 'explore',
+        prompt: 'Welke bal zal op een harde vloer meestal het best terug omhoog springen?',
+        options: ['een rubberen bal', 'een bal van boetseerklei', 'een opgerolde handdoek'],
+        correct: 'een rubberen bal',
+        explanation: 'Rubber veert terug nadat het wordt ingedrukt. Boetseerklei vervormt en een handdoek veert bijna niet.'
+      },
+      {
+        area: 'math',
+        prompt: 'De trainer legt voor elke speler 2 polsbandjes klaar. In totaal liggen er 12 polsbandjes. Voor hoeveel spelers zijn ze? Kies het ontbrekende getal in ? × 2 = 12.',
+        options: ['6', '5', '7'],
+        correct: '6',
+        explanation: 'Zes groepjes van 2 polsbandjes geven 12: 2 + 2 + 2 + 2 + 2 + 2 = 12. De passende maalsom is 6 × 2 = 12.',
+        tableOfTwo: true,
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'Het winterlichtbericht',
-        listenGroup: 'winterlicht-7-december',
-        listenText: 'Vandaag is het maandag 7 december. Na school komt Liam om halfvijf naar het knutselhoekje van buurthuis De Ster. Hij brengt één lege glazen bokaal mee. Begeleider Noor legt zijdepapier, lijm en elektrische lichtjes klaar. Eerst plakken de kinderen gekleurde stukjes papier op hun bokaal. Daarna zetten ze er een elektrisch lichtje in, zodat het winterlicht veilig kan schijnen.',
-        prompt: 'Wat moet Liam meebrengen, en waar moet hij na school zijn?',
-        options: ['Een lege glazen bokaal; in het knutselhoekje van buurthuis De Ster.', 'Een zaklamp; op de speelplaats van de school.', 'Een glazen bord; in de keuken van buurthuis De Ster.'],
-        correct: 'Een lege glazen bokaal; in het knutselhoekje van buurthuis De Ster.',
-        explanation: 'Zoek beide stukjes terug in het bericht: Liam brengt een lege glazen bokaal mee én gaat naar het knutselhoekje van buurthuis De Ster.',
+        storyTitle: 'Korfbal op KUUB',
+        passage: 'Op woensdag is er korfbal in sporthal KUUB. De training begint om 13.15 uur en eindigt om 15.00 uur. Ouders brengen de kinderen zelf naar de sporthal en halen hen daar na de training weer op. Wie wil, mag eerst drie keer proberen. Er kunnen maximaal twintig kinderen deelnemen.',
+        prompt: 'Wie brengt de kinderen naar de training, en waar worden ze na afloop opgehaald?',
+        options: ['De ouders; bij sporthal KUUB.', 'De schoolbus; op de speelplaats.', 'De trainer; aan de klasdeur.'],
+        correct: 'De ouders; bij sporthal KUUB.',
+        explanation: 'Zoek beide stukjes informatie terug: de ouders brengen de kinderen zelf en halen hen na de training weer op bij sporthal KUUB.',
         challenge: true
       },
       {
         area: 'explore',
-        storyTitle: 'Het winterlichtbericht',
-        listenGroup: 'winterlicht-7-december',
-        prompt: 'Welke klok toont wanneer Liam in het buurthuis moet zijn?',
-        options: ['16:30', '16:00', '17:30'],
-        correct: '16:30',
-        explanation: 'Halfvijf betekent een halfuur vóór vijf uur. In de namiddag is dat 16.30 uur.',
+        prompt: 'Welke klok toont kwart over één in de namiddag?',
+        options: ['13:15', '13:00', '13:45'],
+        correct: '13:15',
+        explanation: 'Kwart over één is 1 uur en 15 minuten. In de namiddag schrijven we dat als 13.15 uur.',
         clockOptions: {
-          '16:30': {hour: 16, minute: 30, label: 'halfvijf in de namiddag'},
-          '16:00': {hour: 16, minute: 0, label: 'vier uur in de namiddag'},
-          '17:30': {hour: 17, minute: 30, label: 'halfzes in de namiddag'}
+          '13:15': { hour: 13, minute: 15, label: 'kwart over één in de namiddag' },
+          '13:00': { hour: 13, minute: 0, label: 'één uur in de namiddag' },
+          '13:45': { hour: 13, minute: 45, label: 'kwart voor twee in de namiddag' }
         }
       },
       {
         area: 'math',
-        prompt: 'Pikachu en Squirtle verdelen 14 energiekaartjes eerlijk met hun tweeën. Hoeveel kaartjes krijgt elk? Kies de passende deelsom: 14 : 2 = ?',
-        options: ['7', '6', '8'],
-        correct: '7',
-        explanation: 'Verdeel 14 kaartjes eerlijk over 2 groepjes: elk krijgt 7 kaartjes. De passende deelsom is 14 : 2 = 7.',
-        tableOfTwo: true
+        prompt: 'Kevin De Bruyne zet 17 oefenkegels klaar. Hij ruimt er 5 op. Hoeveel kegels blijven staan?',
+        options: ['12', '11', '13'],
+        correct: '12',
+        explanation: 'Je trekt de 5 opgeruimde kegels af: 17 − 5 = 12. Er blijven 12 kegels staan.'
       },
       {
         area: 'language',
-        storyTitle: 'Het winterlichtbericht',
-        listenGroup: 'winterlicht-7-december',
-        prompt: 'Op welke dag en datum speelt het bericht? Typ de dag en de datum.',
-        type: 'text',
-        accepted: ['maandag 7 december', 'maandag 7 december 2026', 'maandag 7/12', 'maandag 07/12', 'maandag 7-12', 'maandag 07-12', 'maandag 7 12'],
-        correct: 'maandag 7 december',
-        explanation: 'De eerste zin zegt: “Vandaag is het maandag 7 december.” Je antwoord heeft beide delen nodig: maandag én 7 december.'
+        prompt: 'Welk woord past juist? “Aan het ___ van de training geeft de trainer een high five.”',
+        options: ['eind', 'ijnd', 'eindt'],
+        correct: 'eind',
+        explanation: 'Je schrijft eind met ei. De zin wordt: “Aan het eind van de training geeft de trainer een high five.”'
       },
       {
         area: 'explore',
-        prompt: 'Een hoek bestaat uit twee benen die samenkomen. Hoe heet het punt waar de benen samenkomen?',
-        options: ['het hoekpunt', 'een rechte', 'een gebogen lijn'],
-        correct: 'het hoekpunt',
-        explanation: 'De twee benen van een hoek komen samen in één punt. Dat punt heet het hoekpunt.'
-      },
-      {
-        area: 'math',
-        prompt: 'Cristiano Ronaldo zet 9 rode en 4 blauwe kegels neer. Daarna ruimt hij 5 kegels op. Hoeveel kegels blijven staan?',
-        options: ['8', '9', '10'],
-        correct: '8',
-        explanation: 'Reken in twee stappen: 9 + 4 = 13 kegels. Daarna 13 − 5 = 8 kegels.'
-      },
-      {
-        area: 'language',
-        prompt: 'Welke keuze benoemt “winterjas” helemaal juist?',
-        options: ['de winterjas – een ding – winterjassen', 'het winterjas – een werkwoord – winterjassen', 'de winterjas – een eigenschap – winterjassen'],
-        correct: 'de winterjas – een ding – winterjassen',
-        explanation: 'Winterjas is een zelfstandig naamwoord voor een ding. Het lidwoord is de en het meervoud is winterjassen.'
-      },
-      {
-        area: 'explore',
-        prompt: 'Liam kijkt naar het westen. Hij draait links, daarna rechts en dan nog eens links. Naar welke richting kijkt hij nu?',
-        options: ['het zuiden', 'het noorden', 'het oosten'],
-        correct: 'het zuiden',
-        explanation: 'Volg elke draai: westen → links is zuiden → rechts is westen → links is opnieuw zuiden.',
+        prompt: 'Liam, Noor en Aya hebben elk een andere bal: rood, blauw of geel. Noor heeft de blauwe bal. Liam heeft niet de rode bal. Welke bal heeft Aya?',
+        options: ['de rode bal', 'de blauwe bal', 'de gele bal'],
+        correct: 'de rode bal',
+        explanation: 'Noor heeft blauw. Dan blijven rood en geel over. Liam heeft niet rood, dus Liam heeft geel en Aya heeft de rode bal.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een doos bevat 3 tientallen en 4 losse kralen. Welk getal hoort daarbij?',
-        options: ['34', '43', '7'],
-        correct: '34',
-        explanation: 'Drie tientallen zijn 30. Met 4 losse eenheden erbij krijg je 30 + 4 = 34.'
+        prompt: 'Pikachu heeft 13 energiekaartjes en wil er 19. Hoeveel kaartjes ontbreken nog?',
+        options: ['6', '5', '7'],
+        correct: '6',
+        explanation: 'Tel verder vanaf 13 tot 19: 13 + 6 = 19. Er ontbreken nog 6 kaartjes.'
       },
       {
         area: 'language',
-        prompt: 'Welke zin is helemaal juist geschreven?',
-        options: ['Zij eet rijst op het plein.', 'Zei eet reist op het plein.', 'Zij eet rijst op het plijn.'],
-        correct: 'Zij eet rijst op het plein.',
-        explanation: 'Zij en rijst schrijf je met ij. Plein schrijf je met ei.'
+        prompt: 'Welke keuze benoemt de woorden helemaal juist?',
+        options: ['speler = persoon; bal = ding; gooit = werkwoord', 'speler = werkwoord; bal = eigenschap; gooit = persoon', 'speler = ding; bal = werkwoord; gooit = eigenschap'],
+        correct: 'speler = persoon; bal = ding; gooit = werkwoord',
+        explanation: 'Een speler is een persoon, een bal is een ding en gooit vertelt wat iemand doet: dat is een werkwoord.'
       },
       {
         area: 'explore',
-        prompt: 'Een lamp schijnt op een speelgoedfiguur. Wat gebeurt er met de schaduw als je de figuur dichter bij de lamp zet?',
-        options: ['De schaduw wordt groter.', 'De schaduw verdwijnt altijd.', 'De schaduw wordt een lichtvlek.'],
-        correct: 'De schaduw wordt groter.',
-        explanation: 'Dicht bij de lamp houdt de figuur een groter deel van het licht tegen. Daardoor wordt de schaduw groter.'
+        prompt: 'Na de training en na een klein pipi-ongelukje zijn je handen vuil. Wat doe je vóór je een boterham eet?',
+        options: ['Je wast je handen met water en zeep.', 'Je veegt je handen aan je trui.', 'Je blaast even op je vingers.'],
+        correct: 'Je wast je handen met water en zeep.',
+        explanation: 'Water en zeep spoelen vuil en veel ziektekiemen weg. Zo eet je met schone handen.'
       }
     ]
   }
