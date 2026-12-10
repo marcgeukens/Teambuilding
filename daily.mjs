@@ -1,106 +1,117 @@
-export const ACTIVE_DATE = '2026-12-09';
+export const ACTIVE_DATE = '2026-12-10';
 export const DAILY_CONTENT = {
-  '2026-12-09': {
-    title: 'De Wondere Pluim-code',
+  '2026-12-10': {
+    title: 'De Pluimenexpeditie',
     questions: [
       {
         area: 'math',
-        prompt: 'De ouderjury heeft 16 verhaalkaartjes. Ze leest er 7. Hoeveel kaartjes moet ze nog lezen?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Ga via 10: splits 7 in 6 en 1. Eerst 16 − 6 = 10, daarna 10 − 1 = 9. De jury moet nog 9 kaartjes lezen.',
+        prompt: 'In de leeshoek liggen 7 blauwe veren. Liam legt er 8 gouden veren bij. Hoeveel veren liggen er samen?',
+        options: ['15', '14', '16'],
+        correct: '15',
+        explanation: 'Ga via 10: splits 8 in 3 en 5. Eerst 7 + 3 = 10, daarna 10 + 5 = 15. Er liggen 15 veren samen.',
         sock: {
-          operator: '-',
-          start: 16,
-          splitTotal: 7,
-          first: 6,
-          second: 1,
-          result: 9,
-          step: '16 − 6 = 10, daarna 10 − 1 = 9.'
+          operator: '+',
+          start: 7,
+          splitTotal: 8,
+          first: 3,
+          second: 5,
+          result: 15,
+          step: '7 + 3 = 10, daarna 10 + 5 = 15.'
         },
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “De jury neemt de ___ om elk verhaal aandachtig te lezen.”',
-        options: ['tijd', 'tijt', 'teid'],
-        correct: 'tijd',
-        explanation: 'Je schrijft tijd met ij. De jury neemt de tijd om elk verhaal aandachtig te lezen.'
+        storyTitle: 'Bericht voor leesouders',
+        listenGroup: 'wondere-pluim-10-december',
+        listenText: 'Op 27 januari schrijven de leerlingen van de lagere school een verhaal voor De Wondere Pluim. Fantasie en plezier staan voorop. De ouderjury leest later de verhalen en kiest per groep drie favorieten. Op maandag 8 maart komen de leesouders samen van vier uur tot halfzes. Wie graag meeleest, spreekt juf Jytte of juf Liesbeth aan. Ook ouders van kleuters mogen deelnemen.',
+        prompt: 'Wie kunnen ouders aanspreken voor informatie, en welke ouders mogen ook deelnemen?',
+        options: ['Juf Jytte of juf Liesbeth; ook ouders van kleuters.', 'De sportjuf; alleen ouders van het zesde leerjaar.', 'De directeur; alleen grootouders.'],
+        correct: 'Juf Jytte of juf Liesbeth; ook ouders van kleuters.',
+        explanation: 'Je hebt twee stukjes nodig: ouders kunnen juf Jytte of juf Liesbeth aanspreken, en ook ouders van kleuters mogen deelnemen.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Welke volgorde helpt het best om een duidelijk verhaaltje te maken?',
-        options: ['Eerst een idee bedenken, dan zinnen schrijven, daarna nalezen.', 'Eerst nalezen, dan een idee bedenken, daarna zinnen schrijven.', 'Eerst de laatste zin schrijven, dan stoppen zonder na te lezen.'],
-        correct: 'Eerst een idee bedenken, dan zinnen schrijven, daarna nalezen.',
-        explanation: 'Een idee geeft richting. Daarna schrijf je de zinnen en bij het nalezen controleer je of alles duidelijk is.'
+        storyTitle: 'Bericht voor leesouders',
+        listenGroup: 'wondere-pluim-10-december',
+        prompt: 'Welke klok toont wanneer de bijeenkomst van de leesouders begint?',
+        options: ['16:00', '16:30', '17:30'],
+        correct: '16:00',
+        explanation: 'De leesouders komen samen van vier uur tot halfzes. De bijeenkomst begint dus om 16.00 uur.',
+        clockOptions: {
+          '16:00': { hour: 16, minute: 0, label: 'vier uur in de namiddag' },
+          '16:30': { hour: 16, minute: 30, label: 'halfvijf in de namiddag' },
+          '17:30': { hour: 17, minute: 30, label: 'halfzes in de namiddag' }
+        }
       },
       {
         area: 'math',
-        prompt: 'De ouderjury verdeelt fantasieveertjes eerlijk over 2 leesmappen. Elke map krijgt 8 veertjes. Hoeveel veertjes waren er eerst? Kies het ontbrekende deeltal in ? : 2 = 8.',
-        options: ['16', '10', '8'],
-        correct: '16',
-        explanation: 'Twee eerlijke groepjes van 8 veertjes geven samen 16. De passende deelsom is 16 : 2 = 8.',
+        prompt: 'Pikachu maakt 7 sprongen van telkens 2 vakjes. Het begint bij 0. Op welk getal komt het? Kies de passende maalsom: 7 × 2 = ?',
+        options: ['14', '12', '16'],
+        correct: '14',
+        explanation: 'Zeven sprongen of groepjes van 2 geven 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14. De passende maalsom is 7 × 2 = 14.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'De Wondere Pluim',
-        passage: 'Op 27 januari schrijven de leerlingen van de lagere school van K’DO een eigen verhaal voor De Wondere Pluim. Fantasie en schrijfplezier staan voorop; fouten mogen. Een ouderjury leest de verhalen per categorie en kiest er drie uit. Geselecteerde verhalen gaan daarna naar een professionele jury en een kinderjury. Op het einde worden prijzen uitgereikt tijdens een Slotfeest in het Paleis.',
-        prompt: 'Wanneer schrijven de leerlingen hun verhaal, en welke twee jury’s lezen geselecteerde verhalen daarna?',
-        options: ['Op 27 januari; een professionele jury en een kinderjury.', 'Op 8 maart; alleen de ouderjury.', 'Op 27 december; de sportjury en de muziekjury.'],
-        correct: 'Op 27 januari; een professionele jury en een kinderjury.',
-        explanation: 'Zoek beide delen terug: de leerlingen schrijven op 27 januari. Na de ouderjury gaan geselecteerde verhalen naar een professionele jury én een kinderjury.',
-        challenge: true
+        storyTitle: 'Bericht voor leesouders',
+        listenGroup: 'wondere-pluim-10-december',
+        prompt: 'Op welke datum schrijven de leerlingen hun verhaal? Typ de datum.',
+        type: 'text',
+        accepted: ['27 januari', '27 januari 2027', '27/1', '27/01', '27-1', '27-01'],
+        correct: '27 januari',
+        explanation: 'De eerste zin noemt de datum: 27 januari. In je antwoord moet zowel 27 als januari staan.'
       },
       {
         area: 'explore',
-        prompt: 'Welke beschrijving past bij een hoek?',
-        options: ['Twee lijnstukken met hetzelfde eindpunt.', 'Eén lange gebogen lijn zonder punt.', 'Twee evenwijdige lijnen die elkaar nooit raken.'],
-        correct: 'Twee lijnstukken met hetzelfde eindpunt.',
-        explanation: 'De twee lijnstukken zijn de benen van de hoek. Hun gemeenschappelijke eindpunt heet het hoekpunt.'
+        prompt: 'Twee rechte paden kruisen elkaar zoals een plusteken en vormen vier rechte hoeken. Hoe heten die lijnen?',
+        options: ['loodrecht snijdende lijnen', 'evenwijdige lijnen', 'gebogen lijnen'],
+        correct: 'loodrecht snijdende lijnen',
+        explanation: 'Lijnen die elkaar kruisen en daarbij rechte hoeken vormen, zijn loodrecht snijdende lijnen.'
       },
       {
         area: 'math',
-        prompt: 'Lionel Messi zet 12 rode oefenpionnen klaar. Hij wil er in totaal 20. Hoeveel gele pionnen moet hij nog bijzetten?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Zoek het ontbrekende getal: 12 + 8 = 20. Hij moet nog 8 gele pionnen bijzetten.'
+        prompt: 'Erling Haaland heeft 20 oefenkaartjes. Hij geeft er 4 aan Noor en 3 aan Aya. Hoeveel kaartjes houdt hij over?',
+        options: ['13', '14', '12'],
+        correct: '13',
+        explanation: 'Reken in twee stappen: 20 − 4 = 16 en daarna 16 − 3 = 13. Hij houdt 13 kaartjes over.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is de eigenschap in de zin “De kleine kakakabouter schrijft een verhaal”?',
-        options: ['kleine', 'schrijft', 'verhaal'],
-        correct: 'kleine',
-        explanation: 'Kleine vertelt hoe de kakakabouter is en is dus een eigenschap. Schrijft is een werkwoord en verhaal is een zelfstandig naamwoord.'
+        prompt: 'Welk woord is het zelfstandig naamwoord in de zin “De grappige kakakabouter tekent een veer”?',
+        options: ['veer', 'tekent', 'grappige'],
+        correct: 'veer',
+        explanation: 'Veer is een ding en dus een zelfstandig naamwoord. Tekent is een werkwoord en grappige is een eigenschap.'
       },
       {
         area: 'explore',
-        prompt: 'Pikachu, Squirtle en Miraidon kiezen elk een andere envelop: rood, groen of geel. Squirtle kiest geel. Miraidon kiest niet groen. Welke kleur kiest Pikachu?',
-        options: ['groen', 'rood', 'geel'],
-        correct: 'groen',
-        explanation: 'Squirtle heeft geel. Dan blijven rood en groen over. Miraidon heeft niet groen, dus Miraidon heeft rood en Pikachu heeft groen.',
+        prompt: 'Welk getal komt op de lege plaats? 3, 4, 6, 7, 9, ?',
+        options: ['10', '11', '12'],
+        correct: '10',
+        explanation: 'Het patroon wisselt af: eerst +1, dan +2. Dus 3 → 4 → 6 → 7 → 9 → 10.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een verhalenbundel heeft 2 tientallen bladzijden en nog 6 losse bladzijden. Hoeveel bladzijden zijn dat samen?',
-        options: ['26', '62', '8'],
-        correct: '26',
-        explanation: 'Twee tientallen zijn 20. Met 6 eenheden erbij krijg je 20 + 6 = 26 bladzijden.'
+        prompt: 'Welke rij staat van klein naar groot?',
+        options: ['14, 17, 20', '20, 17, 14', '17, 14, 20'],
+        correct: '14, 17, 20',
+        explanation: '14 is kleiner dan 17 en 17 is kleiner dan 20. Daarom is 14, 17, 20 de juiste volgorde.'
       },
       {
         area: 'language',
-        prompt: 'Welke keuze heeft het juiste lidwoord en meervoud?',
-        options: ['het verhaal – de verhalen', 'de verhaal – de verhaals', 'het verhaal – de verhaalen'],
-        correct: 'het verhaal – de verhalen',
-        explanation: 'Je zegt het verhaal. Het meervoud is de verhalen.'
+        prompt: 'Welk woord past juist? “De verhalen liggen in een lange ___ op tafel.”',
+        options: ['rij', 'rei', 'rije'],
+        correct: 'rij',
+        explanation: 'Een reeks dingen achter elkaar is een rij. Je schrijft rij met ij.'
       },
       {
         area: 'explore',
-        prompt: 'Door welk materiaal kun je de letters van een verhaal het duidelijkst zien?',
-        options: ['helder glas', 'dik karton', 'een houten plank'],
-        correct: 'helder glas',
-        explanation: 'Helder glas is doorzichtig en laat licht door. Dik karton en hout zijn ondoorzichtig.'
+        prompt: 'Welk voorwerp zal in een bak water waarschijnlijk zinken?',
+        options: ['een metalen lepel', 'een kurk', 'een lege plastic dop'],
+        correct: 'een metalen lepel',
+        explanation: 'Een metalen lepel is zwaarder en dichter dan water en zinkt meestal. Een kurk en een lege plastic dop blijven meestal drijven.'
       }
     ]
   }
