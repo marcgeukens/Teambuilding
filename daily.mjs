@@ -1,117 +1,106 @@
-export const ACTIVE_DATE = '2026-12-10';
+export const ACTIVE_DATE = '2026-12-11';
 export const DAILY_CONTENT = {
-  '2026-12-10': {
-    title: 'De Pluimenexpeditie',
+  '2026-12-11': {
+    title: 'De wintersporencode',
     questions: [
       {
         area: 'math',
-        prompt: 'In de leeshoek liggen 7 blauwe veren. Liam legt er 8 gouden veren bij. Hoeveel veren liggen er samen?',
-        options: ['15', '14', '16'],
-        correct: '15',
-        explanation: 'Ga via 10: splits 8 in 3 en 5. Eerst 7 + 3 = 10, daarna 10 + 5 = 15. Er liggen 15 veren samen.',
+        prompt: 'Aan het raam hangen 14 papieren sneeuwvlokken. De wind blaast er 6 weg. Hoeveel sneeuwvlokken blijven hangen?',
+        options: ['8', '7', '9'],
+        correct: '8',
+        explanation: 'Ga via 10: splits 6 in 4 en 2. Eerst 14 − 4 = 10, daarna 10 − 2 = 8. Er blijven 8 sneeuwvlokken hangen.',
         sock: {
-          operator: '+',
-          start: 7,
-          splitTotal: 8,
-          first: 3,
-          second: 5,
-          result: 15,
-          step: '7 + 3 = 10, daarna 10 + 5 = 15.'
+          operator: '-',
+          start: 14,
+          splitTotal: 6,
+          first: 4,
+          second: 2,
+          result: 8,
+          step: '14 − 4 = 10, daarna 10 − 2 = 8.'
         },
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'Bericht voor leesouders',
-        listenGroup: 'wondere-pluim-10-december',
-        listenText: 'Op 27 januari schrijven de leerlingen van de lagere school een verhaal voor De Wondere Pluim. Fantasie en plezier staan voorop. De ouderjury leest later de verhalen en kiest per groep drie favorieten. Op maandag 8 maart komen de leesouders samen van vier uur tot halfzes. Wie graag meeleest, spreekt juf Jytte of juf Liesbeth aan. Ook ouders van kleuters mogen deelnemen.',
-        prompt: 'Wie kunnen ouders aanspreken voor informatie, en welke ouders mogen ook deelnemen?',
-        options: ['Juf Jytte of juf Liesbeth; ook ouders van kleuters.', 'De sportjuf; alleen ouders van het zesde leerjaar.', 'De directeur; alleen grootouders.'],
-        correct: 'Juf Jytte of juf Liesbeth; ook ouders van kleuters.',
-        explanation: 'Je hebt twee stukjes nodig: ouders kunnen juf Jytte of juf Liesbeth aanspreken, en ook ouders van kleuters mogen deelnemen.',
-        challenge: true
+        prompt: 'Welk woord is de eigenschap in de zin “De glinsterende kaart ligt op tafel”?',
+        options: ['glinsterende', 'kaart', 'ligt'],
+        correct: 'glinsterende',
+        explanation: 'Glinsterende vertelt hoe de kaart is en is dus een eigenschap. Kaart is een zelfstandig naamwoord en ligt is een werkwoord.'
       },
       {
         area: 'explore',
-        storyTitle: 'Bericht voor leesouders',
-        listenGroup: 'wondere-pluim-10-december',
-        prompt: 'Welke klok toont wanneer de bijeenkomst van de leesouders begint?',
-        options: ['16:00', '16:30', '17:30'],
-        correct: '16:00',
-        explanation: 'De leesouders komen samen van vier uur tot halfzes. De bijeenkomst begint dus om 16.00 uur.',
-        clockOptions: {
-          '16:00': { hour: 16, minute: 0, label: 'vier uur in de namiddag' },
-          '16:30': { hour: 16, minute: 30, label: 'halfvijf in de namiddag' },
-          '17:30': { hour: 17, minute: 30, label: 'halfzes in de namiddag' }
-        }
+        prompt: 'Drie even grote ijsblokjes liggen in de diepvries, op tafel en naast de verwarming. Welk ijsblokje smelt waarschijnlijk het snelst?',
+        options: ['het ijsblokje naast de verwarming', 'het ijsblokje in de diepvries', 'het ijsblokje op tafel'],
+        correct: 'het ijsblokje naast de verwarming',
+        explanation: 'Naast de verwarming is het het warmst. Warmte laat het ijsblokje daar het snelst smelten.'
       },
       {
         area: 'math',
-        prompt: 'Pikachu maakt 7 sprongen van telkens 2 vakjes. Het begint bij 0. Op welk getal komt het? Kies de passende maalsom: 7 × 2 = ?',
-        options: ['14', '12', '16'],
-        correct: '14',
-        explanation: 'Zeven sprongen of groepjes van 2 geven 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14. De passende maalsom is 7 × 2 = 14.',
+        prompt: 'Pikachu verdeelt 16 energiekaartjes eerlijk over 2 mappen. Hoeveel kaartjes komen in elke map? Kies de passende deelsom: 16 : 2 = ?',
+        options: ['8', '6', '10'],
+        correct: '8',
+        explanation: 'Je maakt 2 eerlijke groepjes van 8 kaartjes. Samen zijn dat 16 kaartjes. De passende deelsom is 16 : 2 = 8.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Bericht voor leesouders',
-        listenGroup: 'wondere-pluim-10-december',
-        prompt: 'Op welke datum schrijven de leerlingen hun verhaal? Typ de datum.',
-        type: 'text',
-        accepted: ['27 januari', '27 januari 2027', '27/1', '27/01', '27-1', '27-01'],
-        correct: '27 januari',
-        explanation: 'De eerste zin noemt de datum: 27 januari. In je antwoord moet zowel 27 als januari staan.'
+        storyTitle: 'Het winteratelier',
+        passage: 'Vrijdag na de speeltijd maakt de klas winterkaarten in het knutselhoekje. Noor brengt zilverpapier mee. Liam legt de afgewerkte kaarten in de blauwe doos. Na de middag brengt juf Barbara de doos naar de bibliotheek.',
+        prompt: 'Wanneer maakt de klas de winterkaarten, en wie brengt de doos daarna naar de bibliotheek?',
+        options: ['Vrijdag na de speeltijd; juf Barbara.', 'Vrijdag voor de speeltijd; Noor.', 'Maandag na de middag; Liam.'],
+        correct: 'Vrijdag na de speeltijd; juf Barbara.',
+        explanation: 'Zoek beide stukjes terug: de klas knutselt vrijdag na de speeltijd. Daarna brengt juf Barbara de doos naar de bibliotheek.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Twee rechte paden kruisen elkaar zoals een plusteken en vormen vier rechte hoeken. Hoe heten die lijnen?',
-        options: ['loodrecht snijdende lijnen', 'evenwijdige lijnen', 'gebogen lijnen'],
-        correct: 'loodrecht snijdende lijnen',
-        explanation: 'Lijnen die elkaar kruisen en daarbij rechte hoeken vormen, zijn loodrecht snijdende lijnen.'
+        prompt: 'Het winteratelier begint om 15.00 uur en duurt een halfuur. Wanneer is het klaar?',
+        options: ['15.30 uur', '15.15 uur', '16.00 uur'],
+        correct: '15.30 uur',
+        explanation: 'Een halfuur na 15.00 uur is 15.30 uur.'
       },
       {
         area: 'math',
-        prompt: 'Erling Haaland heeft 20 oefenkaartjes. Hij geeft er 4 aan Noor en 3 aan Aya. Hoeveel kaartjes houdt hij over?',
-        options: ['13', '14', '12'],
+        prompt: 'Cristiano Ronaldo zet 19 oefenkegels klaar. Hij ruimt er 6 op. Hoeveel kegels blijven staan?',
+        options: ['13', '12', '14'],
         correct: '13',
-        explanation: 'Reken in twee stappen: 20 − 4 = 16 en daarna 16 − 3 = 13. Hij houdt 13 kaartjes over.'
+        explanation: 'Reken 19 − 6 = 13. Er blijven 13 oefenkegels staan.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is het zelfstandig naamwoord in de zin “De grappige kakakabouter tekent een veer”?',
-        options: ['veer', 'tekent', 'grappige'],
-        correct: 'veer',
-        explanation: 'Veer is een ding en dus een zelfstandig naamwoord. Tekent is een werkwoord en grappige is een eigenschap.'
+        prompt: 'Welke keuze heeft het passende lidwoord en het juiste meervoud?',
+        options: ['het kind – de kinderen', 'de kind – de kinders', 'het kind – het kinderen'],
+        correct: 'het kind – de kinderen',
+        explanation: 'Je zegt het kind in het enkelvoud en de kinderen in het meervoud.'
       },
       {
         area: 'explore',
-        prompt: 'Welk getal komt op de lege plaats? 3, 4, 6, 7, 9, ?',
-        options: ['10', '11', '12'],
-        correct: '10',
-        explanation: 'Het patroon wisselt af: eerst +1, dan +2. Dus 3 → 4 → 6 → 7 → 9 → 10.',
+        prompt: 'Squirtle kijkt naar het westen. Het draait links, daarna rechts en dan nog eens rechts. Naar welke richting kijkt het nu?',
+        options: ['het noorden', 'het zuiden', 'het oosten'],
+        correct: 'het noorden',
+        explanation: 'Van west ga je met links naar zuid. Met rechts ga je terug naar west. Nog eens rechts brengt je naar noord.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Welke rij staat van klein naar groot?',
-        options: ['14, 17, 20', '20, 17, 14', '17, 14, 20'],
-        correct: '14, 17, 20',
-        explanation: '14 is kleiner dan 17 en 17 is kleiner dan 20. Daarom is 14, 17, 20 de juiste volgorde.'
+        prompt: 'Een doos bevat 1 tiental witte kralen en 9 losse blauwe kralen. Hoeveel kralen zijn dat samen?',
+        options: ['19', '10', '91'],
+        correct: '19',
+        explanation: 'Eén tiental is 10. Tel daar 9 eenheden bij: 10 + 9 = 19.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “De verhalen liggen in een lange ___ op tafel.”',
-        options: ['rij', 'rei', 'rije'],
-        correct: 'rij',
-        explanation: 'Een reeks dingen achter elkaar is een rij. Je schrijft rij met ij.'
+        prompt: 'Welk woord past juist? “De kakakabouter maakt sneeuwpret op het ___.”',
+        options: ['plein', 'plijn', 'pleyn'],
+        correct: 'plein',
+        explanation: 'Je schrijft plein met ei: p-l-e-i-n.'
       },
       {
         area: 'explore',
-        prompt: 'Welk voorwerp zal in een bak water waarschijnlijk zinken?',
-        options: ['een metalen lepel', 'een kurk', 'een lege plastic dop'],
-        correct: 'een metalen lepel',
-        explanation: 'Een metalen lepel is zwaarder en dichter dan water en zinkt meestal. Een kurk en een lege plastic dop blijven meestal drijven.'
+        prompt: 'Liam drukt de zool van zijn laars in natte klei. Wat ziet hij wanneer hij de laars optilt?',
+        options: ['een afdruk met het patroon van de zool', 'alleen een rechte lijn', 'de schaduw van de laars'],
+        correct: 'een afdruk met het patroon van de zool',
+        explanation: 'De laars duwt in de zachte klei. Daardoor blijft de vorm en het patroon van de zool als afdruk achter.'
       }
     ]
   }
