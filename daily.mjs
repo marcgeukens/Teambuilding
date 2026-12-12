@@ -1,106 +1,111 @@
-export const ACTIVE_DATE = '2026-12-11';
+export const ACTIVE_DATE = '2026-12-12';
 export const DAILY_CONTENT = {
-  '2026-12-11': {
-    title: 'De wintersporencode',
+  '2026-12-12': {
+    title: 'De sneeuwspeurderscode',
     questions: [
       {
         area: 'math',
-        prompt: 'Aan het raam hangen 14 papieren sneeuwvlokken. De wind blaast er 6 weg. Hoeveel sneeuwvlokken blijven hangen?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Ga via 10: splits 6 in 4 en 2. Eerst 14 − 4 = 10, daarna 10 − 2 = 8. Er blijven 8 sneeuwvlokken hangen.',
+        prompt: 'Liam vindt 9 witte sporen in de sneeuw en daarna nog 6 blauwe sporen. Hoeveel sporen vindt hij samen?',
+        options: ['15', '14', '16'],
+        correct: '15',
+        explanation: 'Ga via 10: splits 6 in 1 en 5. Eerst 9 + 1 = 10, daarna 10 + 5 = 15. Liam vindt 15 sporen.',
         sock: {
-          operator: '-',
-          start: 14,
+          operator: '+',
+          start: 9,
           splitTotal: 6,
-          first: 4,
-          second: 2,
-          result: 8,
-          step: '14 − 4 = 10, daarna 10 − 2 = 8.'
+          first: 1,
+          second: 5,
+          result: 15,
+          step: '9 + 1 = 10, daarna 10 + 5 = 15.'
         },
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord is de eigenschap in de zin “De glinsterende kaart ligt op tafel”?',
-        options: ['glinsterende', 'kaart', 'ligt'],
-        correct: 'glinsterende',
-        explanation: 'Glinsterende vertelt hoe de kaart is en is dus een eigenschap. Kaart is een zelfstandig naamwoord en ligt is een werkwoord.'
+        prompt: 'Welk woord is het werkwoord in de zin “De sneeuwman draagt een rode muts”?',
+        options: ['draagt', 'sneeuwman', 'rode'],
+        correct: 'draagt',
+        explanation: 'Draagt vertelt wat de sneeuwman doet en is dus het werkwoord. Sneeuwman is een zelfstandig naamwoord en rode is een eigenschap.'
       },
       {
         area: 'explore',
-        prompt: 'Drie even grote ijsblokjes liggen in de diepvries, op tafel en naast de verwarming. Welk ijsblokje smelt waarschijnlijk het snelst?',
-        options: ['het ijsblokje naast de verwarming', 'het ijsblokje in de diepvries', 'het ijsblokje op tafel'],
-        correct: 'het ijsblokje naast de verwarming',
-        explanation: 'Naast de verwarming is het het warmst. Warmte laat het ijsblokje daar het snelst smelten.'
+        prompt: 'Een bekertje water staat lang genoeg in de diepvries. Wat gebeurt er met het water?',
+        options: ['het bevriest en wordt ijs', 'het wordt warme damp', 'het verandert in zand'],
+        correct: 'het bevriest en wordt ijs',
+        explanation: 'In de diepvries is het erg koud. Water bevriest daar en wordt vast ijs.'
       },
       {
         area: 'math',
-        prompt: 'Pikachu verdeelt 16 energiekaartjes eerlijk over 2 mappen. Hoeveel kaartjes komen in elke map? Kies de passende deelsom: 16 : 2 = ?',
-        options: ['8', '6', '10'],
-        correct: '8',
-        explanation: 'Je maakt 2 eerlijke groepjes van 8 kaartjes. Samen zijn dat 16 kaartjes. De passende deelsom is 16 : 2 = 8.',
+        prompt: 'Pikachu legt 3 paren energiestenen klaar. In elk paar liggen 2 stenen. Hoeveel stenen zijn dat? Kies de passende maalsom: 3 × 2 = ?',
+        options: ['6', '5', '8'],
+        correct: '6',
+        explanation: 'Drie groepjes of paren van 2 stenen geven 2 + 2 + 2 = 6. De passende maalsom is 3 × 2 = 6.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Het winteratelier',
-        passage: 'Vrijdag na de speeltijd maakt de klas winterkaarten in het knutselhoekje. Noor brengt zilverpapier mee. Liam legt de afgewerkte kaarten in de blauwe doos. Na de middag brengt juf Barbara de doos naar de bibliotheek.',
-        prompt: 'Wanneer maakt de klas de winterkaarten, en wie brengt de doos daarna naar de bibliotheek?',
-        options: ['Vrijdag na de speeltijd; juf Barbara.', 'Vrijdag voor de speeltijd; Noor.', 'Maandag na de middag; Liam.'],
-        correct: 'Vrijdag na de speeltijd; juf Barbara.',
-        explanation: 'Zoek beide stukjes terug: de klas knutselt vrijdag na de speeltijd. Daarna brengt juf Barbara de doos naar de bibliotheek.',
+        storyTitle: 'De zaterdagse speurtocht',
+        passage: 'Zaterdag om tien uur ontmoeten Liam en Noor elkaar bij de poort van het park. Ze zoeken drie witte wegwijzers. Noor neemt een kompas mee en Liam draagt de thermosfles. Om halfelf keren ze samen terug naar de houten bank.',
+        prompt: 'Waar begint de speurtocht, en wat neemt Noor mee om de weg te zoeken?',
+        options: ['Bij de poort van het park; een kompas.', 'Bij de houten bank; een thermosfles.', 'In de klas; drie wegwijzers.'],
+        correct: 'Bij de poort van het park; een kompas.',
+        explanation: 'Je hebt twee stukjes nodig: Liam en Noor spreken af bij de poort van het park. Noor neemt een kompas mee om de weg te zoeken.',
         challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Het winteratelier begint om 15.00 uur en duurt een halfuur. Wanneer is het klaar?',
-        options: ['15.30 uur', '15.15 uur', '16.00 uur'],
-        correct: '15.30 uur',
-        explanation: 'Een halfuur na 15.00 uur is 15.30 uur.'
+        prompt: 'Welke klok toont halfelf, het moment waarop Liam en Noor terugkeren?',
+        options: ['10:30', '10:00', '11:30'],
+        correct: '10:30',
+        explanation: 'Halfelf is een halfuur vóór elf uur. Dat is 10.30 uur.',
+        clockOptions: {
+          '10:30': { hour: 10, minute: 30, label: 'halfelf' },
+          '10:00': { hour: 10, minute: 0, label: 'tien uur' },
+          '11:30': { hour: 11, minute: 30, label: 'half twaalf' }
+        }
       },
       {
         area: 'math',
-        prompt: 'Cristiano Ronaldo zet 19 oefenkegels klaar. Hij ruimt er 6 op. Hoeveel kegels blijven staan?',
-        options: ['13', '12', '14'],
-        correct: '13',
-        explanation: 'Reken 19 − 6 = 13. Er blijven 13 oefenkegels staan.'
+        prompt: 'Kylian Mbappé zet 15 oefenballen klaar. Hij ruimt er 4 op. Hoeveel ballen blijven liggen?',
+        options: ['11', '10', '12'],
+        correct: '11',
+        explanation: 'Reken 15 − 4 = 11. Er blijven 11 oefenballen liggen.'
       },
       {
         area: 'language',
-        prompt: 'Welke keuze heeft het passende lidwoord en het juiste meervoud?',
-        options: ['het kind – de kinderen', 'de kind – de kinders', 'het kind – het kinderen'],
-        correct: 'het kind – de kinderen',
-        explanation: 'Je zegt het kind in het enkelvoud en de kinderen in het meervoud.'
+        prompt: 'Welk vraagwoord past? “___ draagt de thermosfles tijdens de speurtocht?”',
+        options: ['Wie', 'Waar', 'Wanneer'],
+        correct: 'Wie',
+        explanation: 'Je vraagt naar een persoon. Daarom gebruik je het vraagwoord wie.'
       },
       {
         area: 'explore',
-        prompt: 'Squirtle kijkt naar het westen. Het draait links, daarna rechts en dan nog eens rechts. Naar welke richting kijkt het nu?',
-        options: ['het noorden', 'het zuiden', 'het oosten'],
-        correct: 'het noorden',
-        explanation: 'Van west ga je met links naar zuid. Met rechts ga je terug naar west. Nog eens rechts brengt je naar noord.',
+        prompt: 'Liam, Noor en Aya maken elk een sneeuwbal: klein, middelgroot of groot. Noor maakt de kleine. Aya maakt niet de middelgrote. Welke sneeuwbal maakt Liam?',
+        options: ['de middelgrote sneeuwbal', 'de grote sneeuwbal', 'de kleine sneeuwbal'],
+        correct: 'de middelgrote sneeuwbal',
+        explanation: 'Noor heeft klein. Aya kan dan niet klein en volgens de vraag ook niet middelgroot, dus Aya heeft groot. Voor Liam blijft middelgroot over.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een doos bevat 1 tiental witte kralen en 9 losse blauwe kralen. Hoeveel kralen zijn dat samen?',
-        options: ['19', '10', '91'],
-        correct: '19',
-        explanation: 'Eén tiental is 10. Tel daar 9 eenheden bij: 10 + 9 = 19.'
+        prompt: 'Er staan 20 voetafdrukken op het pad. De zon laat er 3 verdwijnen. Hoeveel voetafdrukken blijven zichtbaar?',
+        options: ['17', '16', '18'],
+        correct: '17',
+        explanation: 'Reken 20 − 3 = 17. Er blijven 17 voetafdrukken zichtbaar.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord past juist? “De kakakabouter maakt sneeuwpret op het ___.”',
-        options: ['plein', 'plijn', 'pleyn'],
-        correct: 'plein',
-        explanation: 'Je schrijft plein met ei: p-l-e-i-n.'
+        prompt: 'Welk woord past juist? “De kakakabouter ziet een pony in de ___.”',
+        options: ['wei', 'wij', 'wey'],
+        correct: 'wei',
+        explanation: 'Een grasveld waar dieren lopen heet een wei. Je schrijft wei met ei.'
       },
       {
         area: 'explore',
-        prompt: 'Liam drukt de zool van zijn laars in natte klei. Wat ziet hij wanneer hij de laars optilt?',
-        options: ['een afdruk met het patroon van de zool', 'alleen een rechte lijn', 'de schaduw van de laars'],
-        correct: 'een afdruk met het patroon van de zool',
-        explanation: 'De laars duwt in de zachte klei. Daardoor blijft de vorm en het patroon van de zool als afdruk achter.'
+        prompt: 'Welke kleren beschermen het best tijdens een koude regenbui?',
+        options: ['een waterdichte jas en laarzen', 'een zwembroek en sandalen', 'een dun T-shirt en pantoffels'],
+        correct: 'een waterdichte jas en laarzen',
+        explanation: 'Een waterdichte jas en laarzen houden regen tegen en helpen je warm en droog te blijven.'
       }
     ]
   }
