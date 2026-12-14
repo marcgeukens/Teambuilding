@@ -1,98 +1,109 @@
-export const ACTIVE_DATE = '2026-12-13';
+export const ACTIVE_DATE = '2026-12-14';
 export const DAILY_CONTENT = {
-  '2026-12-13': {
-    title: 'Het warme-winterpad',
+  '2026-12-14': {
+    title: 'De winterlichtmissie',
     questions: [
       {
         area: 'math',
-        prompt: 'Er hangen 14 wanten aan een lijn. De wind blaast er 6 weg. Hoeveel wanten blijven hangen?',
-        options: ['8', '7', '9'],
-        correct: '8',
-        explanation: 'Ga via 10: splits 6 in 4 en 2. Eerst 14 − 4 = 10, daarna 10 − 2 = 8. Er blijven 8 wanten hangen.',
-        sock: { operator: '-', start: 14, splitTotal: 6, first: 4, second: 2, result: 8, step: '14 − 4 = 10, daarna 10 − 2 = 8.' },
+        prompt: 'Pikachu ziet 8 lichtjes en daarna nog 5 lichtjes. Hoeveel lichtjes zijn dat samen?',
+        options: ['13', '12', '14'],
+        correct: '13',
+        explanation: 'Ga via 10: splits 5 in 2 en 3. Eerst 8 + 2 = 10, daarna 10 + 3 = 13. Samen zijn er 13 lichtjes.',
+        sock: { operator: '+', start: 8, splitTotal: 5, first: 2, second: 3, result: 13, step: '8 + 2 = 10, daarna 10 + 3 = 13.' },
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord maakt de zin juist? “Het is ___ om de warme chocolademelk te drinken.”',
-        options: ['tijd', 'teid', 'tijt'],
-        correct: 'tijd',
-        explanation: 'Je schrijft tijd met ij. In de zin betekent het dat het juiste moment gekomen is.'
+        storyTitle: 'De winterochtend',
+        listenGroup: 'winterlicht-14-december',
+        listenText: 'Op maandag 14 december vertelt juf Barbara over de winterochtend. De Fonkelende Feniksen verzamelen om halfnegen bij de klasdeur. Liam neemt een leesboek en een blauw potlood mee. Na het lezen hangen ze papieren lichtjes op in de gang. Noor draagt de doos met lichtjes. Om negen uur begint de rekenronde.',
+        prompt: 'Op welke dag en datum verzamelen de Fonkelende Feniksen? Typ de dag en de datum.',
+        type: 'text',
+        accepted: ['maandag 14 december', 'maandag, 14 december', 'ma 14 december', 'maandag 14/12', 'maandag 14-12'],
+        correct: 'maandag 14 december',
+        explanation: 'In de eerste zin hoor je beide stukjes: maandag én 14 december. Voor een volledig antwoord heb je de dag en de datum nodig.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Hoe heten de twee lijnen die samen een hoek vormen?',
-        options: ['de benen', 'de bochten', 'de punten'],
-        correct: 'de benen',
-        explanation: 'Een hoek heeft één hoekpunt en twee benen. De benen zijn de lijnen die vanuit het hoekpunt vertrekken.'
+        storyTitle: 'De winterochtend',
+        listenGroup: 'winterlicht-14-december',
+        prompt: 'Welke klok toont wanneer de kinderen bij de klasdeur verzamelen?',
+        options: ['08:30', '08:00', '09:00'],
+        correct: '08:30',
+        explanation: 'De kinderen verzamelen om halfnegen. Halfnegen is 08.30 uur.',
+        clockOptions: {
+          '08:30': { hour: 8, minute: 30, label: 'halfnegen' },
+          '08:00': { hour: 8, minute: 0, label: 'acht uur' },
+          '09:00': { hour: 9, minute: 0, label: 'negen uur' }
+        }
       },
       {
         area: 'math',
-        prompt: 'Squirtle verdeelt 18 bessen eerlijk over 2 mandjes. Hoeveel bessen krijgt elk mandje?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Verdeel 18 bessen in 2 gelijke groepjes. Elk mandje krijgt 9 bessen: 18 : 2 = 9.',
+        prompt: 'Er liggen 12 wanten in paren van 2. Hoeveel paren zijn er? Kies het ontbrekende getal: ? × 2 = 12.',
+        options: ['6', '5', '7'],
+        correct: '6',
+        explanation: 'Maak groepjes van 2 wanten: 2 + 2 + 2 + 2 + 2 + 2 = 12. Dat zijn 6 paren. De passende maalsom is 6 × 2 = 12.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Het zondagse briefje',
-        passage: 'Liam schrijft een briefje aan Noor. Ze spreken zondag om twee uur af bij de deur van de bibliotheek. Noor neemt een blauw potlood mee. Liam brengt het zoekboek.',
-        prompt: 'Wie stuurt het briefje naar wie, en wat moet Noor meenemen?',
-        options: ['Liam stuurt het naar Noor; Noor neemt een blauw potlood mee.', 'Noor stuurt het naar Liam; Liam neemt een blauw potlood mee.', 'Liam stuurt het naar de juf; Noor neemt het zoekboek mee.'],
-        correct: 'Liam stuurt het naar Noor; Noor neemt een blauw potlood mee.',
-        explanation: 'Zoek drie stukjes terug: Liam schrijft het briefje, Noor ontvangt het en Noor moet een blauw potlood meenemen.',
-        challenge: true
+        storyTitle: 'De winterochtend',
+        listenGroup: 'winterlicht-14-december',
+        prompt: 'Wie draagt de doos, en waar hangen de kinderen de papieren lichtjes op?',
+        options: ['Noor draagt de doos; in de gang.', 'Liam draagt de doos; op de speelplaats.', 'Juf Barbara draagt de doos; bij de klasdeur.'],
+        correct: 'Noor draagt de doos; in de gang.',
+        explanation: 'Luister naar twee zinnen: Noor draagt de doos met lichtjes. De kinderen hangen de papieren lichtjes op in de gang.'
       },
       {
         area: 'explore',
-        prompt: 'Liam vertrekt om 14.00 uur. Hij wandelt een halfuur. Wanneer komt hij aan?',
-        options: ['14.30 uur', '14.15 uur', '15.00 uur'],
-        correct: '14.30 uur',
-        explanation: 'Een halfuur is 30 minuten. Dertig minuten na 14.00 uur is 14.30 uur.'
+        prompt: 'Welk voorwerp laat het meeste licht door?',
+        options: ['een helder glas', 'een stuk karton', 'een houten blok'],
+        correct: 'een helder glas',
+        explanation: 'Helder glas is doorzichtig en laat veel licht door. Karton en hout houden het licht tegen.'
       },
       {
         area: 'math',
-        prompt: 'Erling Haaland legt 20 oefenkaartjes klaar en geeft er 7 aan de kinderen. Hoeveel kaartjes houdt hij over?',
+        prompt: 'Kevin De Bruyne legt 18 pionnen klaar. Hij ruimt er 5 op. Hoeveel pionnen blijven staan?',
         options: ['13', '12', '14'],
         correct: '13',
-        explanation: 'Reken 20 − 7 = 13. Hij houdt 13 oefenkaartjes over.'
+        explanation: 'Reken 18 − 5 = 13. Er blijven 13 pionnen staan.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is een zelfstandig naamwoord in de zin “De zachte sjaal wappert”?',
-        options: ['sjaal', 'zachte', 'wappert'],
-        correct: 'sjaal',
-        explanation: 'Een sjaal is een ding en dus een zelfstandig naamwoord. Zachte zegt hoe de sjaal is; wappert is een werkwoord.'
+        prompt: 'De kakakabouter ziet meer dan één kaars. Welke woordgroep is juist?',
+        options: ['de kaarsen', 'het kaarsen', 'de kaars'],
+        correct: 'de kaarsen',
+        explanation: 'Meer dan één kaars zijn kaarsen. Het passende lidwoord bij het meervoud is de: de kaarsen.'
       },
       {
         area: 'explore',
-        prompt: 'Aya, Liam en Noor dragen elk een andere sjaal: rood, blauw of groen. Liam draagt blauw. Aya draagt niet rood. Welke kleur draagt Aya?',
-        options: ['groen', 'rood', 'blauw'],
-        correct: 'groen',
-        explanation: 'Liam heeft blauw, dus Aya kan geen blauw meer hebben. Aya heeft volgens de vraag ook geen rood. Voor Aya blijft groen over.',
+        prompt: 'Liam, Noor en Aya hangen elk een andere vorm op: een ster, een hart of een maan. Noor hangt de maan op. Aya hangt de ster op. Welke vorm hangt Liam op?',
+        options: ['het hart', 'de ster', 'de maan'],
+        correct: 'het hart',
+        explanation: 'Noor heeft de maan en Aya heeft de ster. Die twee vormen zijn al gebruikt. Voor Liam blijft het hart over.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een getal bestaat uit 1 tiental en 8 eenheden. Welk getal is dat?',
-        options: ['18', '81', '10'],
-        correct: '18',
-        explanation: 'Eén tiental is 10 en 8 eenheden is 8. Samen is dat 10 + 8 = 18.'
+        prompt: 'Welk getal is oneven en ligt tussen 16 en 20?',
+        options: ['17', '18', '20'],
+        correct: '17',
+        explanation: 'De getallen tussen 16 en 20 zijn 17, 18 en 19. Van de keuzes is alleen 17 oneven.'
       },
       {
         area: 'language',
-        prompt: 'De pipikabouter droogt één sok. Daarna droogt hij nog meer ... Welk meervoud is juist?',
-        options: ['sokken', 'soks', 'sokkenn'],
-        correct: 'sokken',
-        explanation: 'Het meervoud van sok is sokken. Je schrijft twee keer k en eindigt op en.'
+        prompt: 'Welk woord maakt de zin juist? “Na school spelen de kinderen op het ___.”',
+        options: ['plein', 'plijn', 'plien'],
+        correct: 'plein',
+        explanation: 'Een open plaats om te spelen is een plein. Je schrijft plein met ei.'
       },
       {
         area: 'explore',
-        prompt: 'Vandaag is het zondag. Welke dag is het twee dagen later?',
-        options: ['dinsdag', 'maandag', 'woensdag'],
-        correct: 'dinsdag',
-        explanation: 'Eén dag na zondag is maandag. Nog één dag later is dinsdag.'
+        prompt: 'Twee rechte lijnen blijven overal even ver van elkaar en ontmoeten elkaar nooit. Hoe heten ze?',
+        options: ['evenwijdige lijnen', 'snijdende lijnen', 'gebogen lijnen'],
+        correct: 'evenwijdige lijnen',
+        explanation: 'Evenwijdige lijnen blijven op dezelfde afstand van elkaar. Ze snijden elkaar niet.'
       }
     ]
   }
