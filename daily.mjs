@@ -1,109 +1,98 @@
-export const ACTIVE_DATE = '2026-12-14';
+export const ACTIVE_DATE = '2026-12-16';
 export const DAILY_CONTENT = {
-  '2026-12-14': {
-    title: 'De winterlichtmissie',
+  '2026-12-16': {
+    title: 'De natuurconcertcode',
     questions: [
       {
         area: 'math',
-        prompt: 'Pikachu ziet 8 lichtjes en daarna nog 5 lichtjes. Hoeveel lichtjes zijn dat samen?',
-        options: ['13', '12', '14'],
-        correct: '13',
-        explanation: 'Ga via 10: splits 5 in 2 en 3. Eerst 8 + 2 = 10, daarna 10 + 3 = 13. Samen zijn er 13 lichtjes.',
-        sock: { operator: '+', start: 8, splitTotal: 5, first: 2, second: 3, result: 13, step: '8 + 2 = 10, daarna 10 + 3 = 13.' },
+        prompt: 'Aan een tak hangen 13 papieren blaadjes. Er vallen er 6 af. Hoeveel blaadjes blijven hangen?',
+        options: ['7', '6', '8'],
+        correct: '7',
+        explanation: 'Ga via 10: splits 6 in 3 en 3. Eerst 13 − 3 = 10, daarna 10 − 3 = 7. Er blijven 7 blaadjes hangen.',
+        sock: { operator: '-', start: 13, splitTotal: 6, first: 3, second: 3, result: 7, step: '13 − 3 = 10, daarna 10 − 3 = 7.' },
         challenge: true
       },
       {
         area: 'language',
-        storyTitle: 'De winterochtend',
-        listenGroup: 'winterlicht-14-december',
-        listenText: 'Op maandag 14 december vertelt juf Barbara over de winterochtend. De Fonkelende Feniksen verzamelen om halfnegen bij de klasdeur. Liam neemt een leesboek en een blauw potlood mee. Na het lezen hangen ze papieren lichtjes op in de gang. Noor draagt de doos met lichtjes. Om negen uur begint de rekenronde.',
-        prompt: 'Op welke dag en datum verzamelen de Fonkelende Feniksen? Typ de dag en de datum.',
-        type: 'text',
-        accepted: ['maandag 14 december', 'maandag, 14 december', 'ma 14 december', 'maandag 14/12', 'maandag 14-12'],
-        correct: 'maandag 14 december',
-        explanation: 'In de eerste zin hoor je beide stukjes: maandag én 14 december. Voor een volledig antwoord heb je de dag en de datum nodig.',
-        challenge: true
+        prompt: 'Welk woord maakt de zin juist? “Het paard staat rustig in de ___.”',
+        options: ['wei', 'wij', 'weij'],
+        correct: 'wei',
+        explanation: 'Een grasveld voor dieren is een wei. Je schrijft wei met ei.'
       },
       {
         area: 'explore',
-        storyTitle: 'De winterochtend',
-        listenGroup: 'winterlicht-14-december',
-        prompt: 'Welke klok toont wanneer de kinderen bij de klasdeur verzamelen?',
-        options: ['08:30', '08:00', '09:00'],
-        correct: '08:30',
-        explanation: 'De kinderen verzamelen om halfnegen. Halfnegen is 08.30 uur.',
-        clockOptions: {
-          '08:30': { hour: 8, minute: 30, label: 'halfnegen' },
-          '08:00': { hour: 8, minute: 0, label: 'acht uur' },
-          '09:00': { hour: 9, minute: 0, label: 'negen uur' }
-        }
+        prompt: 'Welke twee delen zijn de lange kanten die samen een hoek vormen?',
+        options: ['de benen', 'de hoekpunten', 'de cirkels'],
+        correct: 'de benen',
+        explanation: 'Een hoek heeft één hoekpunt en twee benen. De benen vertrekken vanuit het hoekpunt.'
       },
       {
         area: 'math',
-        prompt: 'Er liggen 12 wanten in paren van 2. Hoeveel paren zijn er? Kies het ontbrekende getal: ? × 2 = 12.',
-        options: ['6', '5', '7'],
-        correct: '6',
-        explanation: 'Maak groepjes van 2 wanten: 2 + 2 + 2 + 2 + 2 + 2 = 12. Dat zijn 6 paren. De passende maalsom is 6 × 2 = 12.',
+        prompt: 'Pikachu verdeelt 18 blaadjes eerlijk over 2 muziekstandaards. Hoeveel blaadjes komen op elke standaard?',
+        options: ['9', '8', '10'],
+        correct: '9',
+        explanation: 'Verdeel 18 blaadjes in 2 even grote groepjes. Elk groepje krijgt 9 blaadjes. De passende deelsom is 18 : 2 = 9.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'De winterochtend',
-        listenGroup: 'winterlicht-14-december',
-        prompt: 'Wie draagt de doos, en waar hangen de kinderen de papieren lichtjes op?',
-        options: ['Noor draagt de doos; in de gang.', 'Liam draagt de doos; op de speelplaats.', 'Juf Barbara draagt de doos; bij de klasdeur.'],
-        correct: 'Noor draagt de doos; in de gang.',
-        explanation: 'Luister naar twee zinnen: Noor draagt de doos met lichtjes. De kinderen hangen de papieren lichtjes op in de gang.'
+        storyTitle: 'De kaart voor het natuurconcert',
+        passage: 'Mila schrijft een kaart aan Liam. Op de kaart staat: “Kom donderdag om zes uur naar het natuurconcert in de schoolzaal. Neem je groene sjaal mee. We ontmoeten elkaar bij de grote deur.” Mila stopt de kaart in Liams boekentas.',
+        prompt: 'Wie is de zender, wanneer begint het concert en wat moet Liam meenemen?',
+        options: ['Mila is de zender; donderdag om zes uur; een groene sjaal.', 'Liam is de zender; vrijdag om zes uur; een groene sjaal.', 'Mila is de zender; donderdag om halfzes; een boekentas.'],
+        correct: 'Mila is de zender; donderdag om zes uur; een groene sjaal.',
+        explanation: 'Zoek drie stukjes terug: Mila schrijft de kaart, het concert is donderdag om zes uur en Liam moet zijn groene sjaal meenemen.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Welk voorwerp laat het meeste licht door?',
-        options: ['een helder glas', 'een stuk karton', 'een houten blok'],
-        correct: 'een helder glas',
-        explanation: 'Helder glas is doorzichtig en laat veel licht door. Karton en hout houden het licht tegen.'
+        prompt: 'De repetitie begint om halfvier en duurt een halfuur. Wanneer is de repetitie klaar?',
+        options: ['om vier uur', 'om halfvier', 'om halfvijf'],
+        correct: 'om vier uur',
+        explanation: 'Halfvier is 15.30 uur. Een halfuur later is het 16.00 uur, dus om vier uur.'
       },
       {
         area: 'math',
-        prompt: 'Kevin De Bruyne legt 18 pionnen klaar. Hij ruimt er 5 op. Hoeveel pionnen blijven staan?',
-        options: ['13', '12', '14'],
-        correct: '13',
-        explanation: 'Reken 18 − 5 = 13. Er blijven 13 pionnen staan.'
+        prompt: 'Cristiano Ronaldo legt 11 blauwe en 5 groene pionnen klaar. Hoeveel pionnen zijn dat samen?',
+        options: ['16', '15', '17'],
+        correct: '16',
+        explanation: 'Reken 11 + 5 = 16. Samen zijn er 16 pionnen.'
       },
       {
         area: 'language',
-        prompt: 'De kakakabouter ziet meer dan één kaars. Welke woordgroep is juist?',
-        options: ['de kaarsen', 'het kaarsen', 'de kaars'],
-        correct: 'de kaarsen',
-        explanation: 'Meer dan één kaars zijn kaarsen. Het passende lidwoord bij het meervoud is de: de kaarsen.'
+        prompt: 'Welk woord is een zelfstandig naamwoord voor een plant?',
+        options: ['de spar', 'groen', 'groeit'],
+        correct: 'de spar',
+        explanation: 'Een spar is een plant en dus een zelfstandig naamwoord. Groen is een eigenschap en groeit is een werkwoord.'
       },
       {
         area: 'explore',
-        prompt: 'Liam, Noor en Aya hangen elk een andere vorm op: een ster, een hart of een maan. Noor hangt de maan op. Aya hangt de ster op. Welke vorm hangt Liam op?',
-        options: ['het hart', 'de ster', 'de maan'],
-        correct: 'het hart',
-        explanation: 'Noor heeft de maan en Aya heeft de ster. Die twee vormen zijn al gebruikt. Voor Liam blijft het hart over.',
+        prompt: 'Noor, Liam en Aya kiezen elk een ander geluid: trom, bel of fluit. Noor kiest niet de trom. Aya kiest de bel. Liam kiest de trom. Welk geluid kiest Noor?',
+        options: ['de fluit', 'de bel', 'de trom'],
+        correct: 'de fluit',
+        explanation: 'Liam heeft de trom en Aya heeft de bel. Die twee geluiden zijn al gekozen. Voor Noor blijft de fluit over.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Welk getal is oneven en ligt tussen 16 en 20?',
-        options: ['17', '18', '20'],
+        prompt: 'Een doos bevat 2 tientallen kaartjes. Er worden 3 kaartjes uitgenomen. Hoeveel kaartjes blijven er over?',
+        options: ['17', '18', '23'],
         correct: '17',
-        explanation: 'De getallen tussen 16 en 20 zijn 17, 18 en 19. Van de keuzes is alleen 17 oneven.'
+        explanation: '2 tientallen zijn 20. Reken daarna 20 − 3 = 17. Er blijven 17 kaartjes over.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord maakt de zin juist? “Na school spelen de kinderen op het ___.”',
-        options: ['plein', 'plijn', 'plien'],
-        correct: 'plein',
-        explanation: 'Een open plaats om te spelen is een plein. Je schrijft plein met ei.'
+        prompt: 'De kaka-kikker ziet meer dan één boom. Welke woordgroep is juist?',
+        options: ['de bomen', 'het bomen', 'de booms'],
+        correct: 'de bomen',
+        explanation: 'Meer dan één boom zijn bomen. Bij het meervoud hoort het lidwoord de: de bomen.'
       },
       {
         area: 'explore',
-        prompt: 'Twee rechte lijnen blijven overal even ver van elkaar en ontmoeten elkaar nooit. Hoe heten ze?',
-        options: ['evenwijdige lijnen', 'snijdende lijnen', 'gebogen lijnen'],
-        correct: 'evenwijdige lijnen',
-        explanation: 'Evenwijdige lijnen blijven op dezelfde afstand van elkaar. Ze snijden elkaar niet.'
+        prompt: 'Welke plek is het best voor een plant die veel licht nodig heeft?',
+        options: ['op de vensterbank', 'in een donkere kast', 'onder een gesloten doos'],
+        correct: 'op de vensterbank',
+        explanation: 'Op de vensterbank krijgt de plant daglicht. In een donkere kast of onder een doos krijgt de plant bijna geen licht.'
       }
     ]
   }
