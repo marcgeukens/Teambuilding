@@ -1,98 +1,111 @@
-export const ACTIVE_DATE = '2026-12-16';
+export const ACTIVE_DATE = '2026-12-17';
 export const DAILY_CONTENT = {
-  '2026-12-16': {
-    title: 'De natuurconcertcode',
+  '2026-12-17': {
+    title: 'Winterconcert-speurtocht',
     questions: [
       {
         area: 'math',
-        prompt: 'Aan een tak hangen 13 papieren blaadjes. Er vallen er 6 af. Hoeveel blaadjes blijven hangen?',
-        options: ['7', '6', '8'],
-        correct: '7',
-        explanation: 'Ga via 10: splits 6 in 3 en 3. Eerst 13 − 3 = 10, daarna 10 − 3 = 7. Er blijven 7 blaadjes hangen.',
-        sock: { operator: '-', start: 13, splitTotal: 6, first: 3, second: 3, result: 7, step: '13 − 3 = 10, daarna 10 − 3 = 7.' },
+        prompt: 'Voor het concert liggen 7 groene en 8 gouden sterren klaar. Hoeveel sterren zijn dat samen?',
+        options: ['15', '14', '16'],
+        correct: '15',
+        explanation: 'Ga via 10: splits 8 in 3 en 5. Eerst 7 + 3 = 10, daarna 10 + 5 = 15. Samen zijn er 15 sterren.',
+        sock: { operator: '+', start: 7, splitTotal: 8, first: 3, second: 5, result: 15, step: '7 + 3 = 10, daarna 10 + 5 = 15.' },
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord maakt de zin juist? “Het paard staat rustig in de ___.”',
-        options: ['wei', 'wij', 'weij'],
-        correct: 'wei',
-        explanation: 'Een grasveld voor dieren is een wei. Je schrijft wei met ei.'
+        storyTitle: 'Bericht over het winterconcert',
+        listenGroup: 'winterconcert-17-december',
+        listenText: 'Vandaag is het donderdag 17 december. Om twintig voor vijf verzamelen de kinderen op de plaza van de speelplaats. Om vijf uur begint het winterconcert. De kinderen treden één keer op de trappen van de speelplaats op. De ouders van de lagere school kijken op de plaza op de eerste verdieping. Na het concert worden Liam en de kinderen van het eerste en tweede leerjaar in hun eigen studio opgehaald. Morgen is er een winterfeestje in de klas en mag Liam een kersttrui dragen en een redelijk gezond hapje meebrengen.',
+        prompt: 'Welke dag en datum is het vandaag? Typ de dag en de datum.',
+        type: 'text',
+        accepted: ['donderdag 17 december', 'donderdag, 17 december', 'do 17 december', 'donderdag 17/12', 'donderdag 17-12'],
+        correct: 'donderdag 17 december',
+        explanation: 'In de eerste zin hoor je beide gevraagde stukjes: donderdag én 17 december. Voor een volledig antwoord heb je de dag en de datum nodig.'
       },
       {
         area: 'explore',
-        prompt: 'Welke twee delen zijn de lange kanten die samen een hoek vormen?',
-        options: ['de benen', 'de hoekpunten', 'de cirkels'],
-        correct: 'de benen',
-        explanation: 'Een hoek heeft één hoekpunt en twee benen. De benen vertrekken vanuit het hoekpunt.'
+        storyTitle: 'Bericht over het winterconcert',
+        listenGroup: 'winterconcert-17-december',
+        prompt: 'Welke klok toont wanneer het winterconcert begint?',
+        options: ['17:00', '16:40', '17:30'],
+        correct: '17:00',
+        explanation: 'In het bericht hoor je dat het winterconcert om vijf uur begint. Dat is 17.00 uur.',
+        clockOptions: {
+          '17:00': { hour: 17, minute: 0, label: 'vijf uur' },
+          '16:40': { hour: 16, minute: 40, label: 'twintig voor vijf' },
+          '17:30': { hour: 17, minute: 30, label: 'halfzes' }
+        }
       },
       {
         area: 'math',
-        prompt: 'Pikachu verdeelt 18 blaadjes eerlijk over 2 muziekstandaards. Hoeveel blaadjes komen op elke standaard?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Verdeel 18 blaadjes in 2 even grote groepjes. Elk groepje krijgt 9 blaadjes. De passende deelsom is 18 : 2 = 9.',
+        prompt: 'Pikachu maakt 7 paren van telkens 2 papieren blaadjes. Hoeveel blaadjes gebruikt Pikachu?',
+        options: ['14', '12', '16'],
+        correct: '14',
+        explanation: 'Er zijn 7 groepjes van 2 blaadjes: 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14. De passende maalsom is 7 × 2 = 14.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'De kaart voor het natuurconcert',
-        passage: 'Mila schrijft een kaart aan Liam. Op de kaart staat: “Kom donderdag om zes uur naar het natuurconcert in de schoolzaal. Neem je groene sjaal mee. We ontmoeten elkaar bij de grote deur.” Mila stopt de kaart in Liams boekentas.',
-        prompt: 'Wie is de zender, wanneer begint het concert en wat moet Liam meenemen?',
-        options: ['Mila is de zender; donderdag om zes uur; een groene sjaal.', 'Liam is de zender; vrijdag om zes uur; een groene sjaal.', 'Mila is de zender; donderdag om halfzes; een boekentas.'],
-        correct: 'Mila is de zender; donderdag om zes uur; een groene sjaal.',
-        explanation: 'Zoek drie stukjes terug: Mila schrijft de kaart, het concert is donderdag om zes uur en Liam moet zijn groene sjaal meenemen.',
+        storyTitle: 'Bericht over het winterconcert',
+        listenGroup: 'winterconcert-17-december',
+        prompt: 'Waar verzamelen de kinderen vandaag, en wat mag Liam morgen meebrengen?',
+        options: ['Op de plaza van de speelplaats; een redelijk gezond hapje.', 'In hun eigen studio; twee gouden sterren.', 'Op de eerste verdieping; een muziekstandaard.'],
+        correct: 'Op de plaza van de speelplaats; een redelijk gezond hapje.',
+        explanation: 'Zoek twee verschillende zinnen terug: vandaag verzamelen de kinderen op de plaza van de speelplaats. Morgen mag Liam voor het winterfeestje een redelijk gezond hapje meebrengen.',
         challenge: true
       },
       {
         area: 'explore',
-        prompt: 'De repetitie begint om halfvier en duurt een halfuur. Wanneer is de repetitie klaar?',
-        options: ['om vier uur', 'om halfvier', 'om halfvijf'],
-        correct: 'om vier uur',
-        explanation: 'Halfvier is 15.30 uur. Een halfuur later is het 16.00 uur, dus om vier uur.'
+        storyTitle: 'Bericht over het winterconcert',
+        listenGroup: 'winterconcert-17-december',
+        prompt: 'Waar kijken de ouders van de lagere school naar het concert?',
+        options: ['op de plaza op de eerste verdieping', 'in de studio van het tweede leerjaar', 'aan de ijzeren poort'],
+        correct: 'op de plaza op de eerste verdieping',
+        explanation: 'In het bericht hoor je dat de ouders van de lagere school op de plaza op de eerste verdieping kijken.'
       },
       {
         area: 'math',
-        prompt: 'Cristiano Ronaldo legt 11 blauwe en 5 groene pionnen klaar. Hoeveel pionnen zijn dat samen?',
-        options: ['16', '15', '17'],
-        correct: '16',
-        explanation: 'Reken 11 + 5 = 16. Samen zijn er 16 pionnen.'
+        prompt: 'Erling Haaland heeft 18 oefenkaartjes. Hij geeft er 6 weg. Hoeveel kaartjes houdt hij over?',
+        options: ['12', '11', '13'],
+        correct: '12',
+        explanation: 'Reken 18 − 6 = 12. Hij houdt 12 oefenkaartjes over.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is een zelfstandig naamwoord voor een plant?',
-        options: ['de spar', 'groen', 'groeit'],
-        correct: 'de spar',
-        explanation: 'Een spar is een plant en dus een zelfstandig naamwoord. Groen is een eigenschap en groeit is een werkwoord.'
+        prompt: 'Welk woord maakt de zin juist? “Aan het ___ van het lied buigen de kinderen.”',
+        options: ['eind', 'ijnd', 'eint'],
+        correct: 'eind',
+        explanation: 'Je schrijft eind met ei. Het eind is het laatste stukje van iets.'
       },
       {
         area: 'explore',
-        prompt: 'Noor, Liam en Aya kiezen elk een ander geluid: trom, bel of fluit. Noor kiest niet de trom. Aya kiest de bel. Liam kiest de trom. Welk geluid kiest Noor?',
-        options: ['de fluit', 'de bel', 'de trom'],
-        correct: 'de fluit',
-        explanation: 'Liam heeft de trom en Aya heeft de bel. Die twee geluiden zijn al gekozen. Voor Noor blijft de fluit over.',
+        prompt: 'Noor, Liam en Aya dragen elk een andere kleur sjaal: rood, blauw of geel. Liam draagt niet rood. Aya draagt geel. Noor draagt blauw. Welke kleur draagt Liam?',
+        options: ['rood', 'blauw', 'geel'],
+        correct: 'rood',
+        explanation: 'Aya heeft geel en Noor heeft blauw. Die kleuren zijn al gebruikt. Voor Liam blijft rood over.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een doos bevat 2 tientallen kaartjes. Er worden 3 kaartjes uitgenomen. Hoeveel kaartjes blijven er over?',
-        options: ['17', '18', '23'],
-        correct: '17',
-        explanation: '2 tientallen zijn 20. Reken daarna 20 − 3 = 17. Er blijven 17 kaartjes over.'
+        prompt: 'Welk getal bestaat uit 1 tiental en 9 eenheden?',
+        options: ['19', '91', '10'],
+        correct: '19',
+        explanation: '1 tiental is 10 en 9 eenheden zijn 9. Samen is dat 10 + 9 = 19.'
       },
       {
         area: 'language',
-        prompt: 'De kaka-kikker ziet meer dan één boom. Welke woordgroep is juist?',
-        options: ['de bomen', 'het bomen', 'de booms'],
-        correct: 'de bomen',
-        explanation: 'Meer dan één boom zijn bomen. Bij het meervoud hoort het lidwoord de: de bomen.'
+        prompt: 'Welk woord is het werkwoord in de zin “De pipi-pinguïn danst vrolijk”?',
+        options: ['danst', 'pinguïn', 'vrolijk'],
+        correct: 'danst',
+        explanation: 'Danst zegt wat de pinguïn doet en is dus het werkwoord. Pinguïn is een zelfstandig naamwoord en vrolijk is een eigenschap.'
       },
       {
         area: 'explore',
-        prompt: 'Welke plek is het best voor een plant die veel licht nodig heeft?',
-        options: ['op de vensterbank', 'in een donkere kast', 'onder een gesloten doos'],
-        correct: 'op de vensterbank',
-        explanation: 'Op de vensterbank krijgt de plant daglicht. In een donkere kast of onder een doos krijgt de plant bijna geen licht.'
+        prompt: 'Een lijn gaat recht, maakt een hoek en gaat daarna opnieuw recht. Hoe heet zo een lijn?',
+        options: ['een gebroken lijn', 'een gebogen lijn', 'een rechte lijn'],
+        correct: 'een gebroken lijn',
+        explanation: 'Een gebroken lijn bestaat uit rechte stukken die bij een hoek van richting veranderen.'
       }
     ]
   }
