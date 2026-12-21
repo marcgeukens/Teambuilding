@@ -1,98 +1,109 @@
-export const ACTIVE_DATE = '2026-12-20';
+export const ACTIVE_DATE = '2026-12-21';
 export const DAILY_CONTENT = {
-  '2026-12-20': {
-    title: 'Zondagse wintercode',
+  '2026-12-21': {
+    title: 'Vakantie-startspeurtocht',
     questions: [
       {
         area: 'math',
-        prompt: 'In een mand liggen 16 mandarijntjes. Er worden er 7 opgegeten. Hoeveel blijven er over?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Ga via 10: splits 7 in 6 en 1. Eerst 16 − 6 = 10, daarna 10 − 1 = 9. Er blijven 9 mandarijntjes over.',
-        sock: { operator: '-', start: 16, splitTotal: 7, first: 6, second: 1, result: 9, step: '16 − 6 = 10, daarna 10 − 1 = 9.' },
+        prompt: 'In de vakantiepot liggen 7 rode en 6 gouden sterren. Hoeveel sterren zijn dat samen?',
+        options: ['13', '12', '14'],
+        correct: '13',
+        explanation: 'Ga via 10: splits 6 in 3 en 3. Eerst 7 + 3 = 10, daarna 10 + 3 = 13. Samen zijn er 13 sterren.',
+        sock: { operator: '+', start: 7, splitTotal: 6, first: 3, second: 3, result: 13, step: '7 + 3 = 10, daarna 10 + 3 = 13.' },
         challenge: true
       },
       {
         area: 'language',
-        prompt: 'Welk woord maakt de zin juist? “Het is ___ om de winterkaart te schrijven.”',
-        options: ['tijd', 'teid', 'tijt'],
-        correct: 'tijd',
-        explanation: 'Je schrijft tijd met ij. Tijd vertelt wanneer of hoelang iets gebeurt.'
+        storyTitle: 'Een uitstap naar de bib',
+        listenGroup: 'vakantiestart-21-december',
+        listenText: 'Het is maandag 21 december. Liam en Noor gaan om halfelf naar de bib. Ze nemen elk een leesboek mee. Eerst kiezen ze een winterverhaal. Daarna drinken ze thuis warme chocolademelk. Papa haalt hen om twaalf uur aan de ingang op. Liam wil op tijd klaarstaan.',
+        prompt: 'Waar gaan Liam en Noor naartoe en wat nemen ze mee?',
+        options: ['Naar de bib; elk een leesboek.', 'Naar school; elk een brooddoos.', 'Naar het park; elk een bal.'],
+        correct: 'Naar de bib; elk een leesboek.',
+        explanation: 'Luister naar beide stukjes informatie: ze gaan naar de bib en nemen elk een leesboek mee.',
+        challenge: true
       },
       {
         area: 'explore',
-        prompt: 'Een ijsblokje ligt een tijdje in een warme kamer. Wat gebeurt er?',
-        options: ['Het smelt en wordt water.', 'Het wordt groter en harder.', 'Het verandert in hout.'],
-        correct: 'Het smelt en wordt water.',
-        explanation: 'Door de warmte smelt het ijs. Vast ijs verandert dan in vloeibaar water.'
+        storyTitle: 'Een uitstap naar de bib',
+        listenGroup: 'vakantiestart-21-december',
+        prompt: 'Om hoe laat gaan Liam en Noor naar de bib?',
+        options: ['10:30', '11:30', '10:00'],
+        clockOptions: {
+          '10:30': { hour: 10, minute: 30, label: 'halfelf' },
+          '11:30': { hour: 11, minute: 30, label: 'halftwaalf' },
+          '10:00': { hour: 10, minute: 0, label: 'tien uur' }
+        },
+        correct: '10:30',
+        explanation: 'Halfelf is een halfuur vóór elf uur. De lange wijzer staat op 6 en de korte wijzer tussen 10 en 11.'
       },
       {
         area: 'math',
-        prompt: 'Er worden 18 koekjes eerlijk over 2 borden verdeeld. Hoeveel koekjes liggen op elk bord?',
-        options: ['9', '8', '10'],
-        correct: '9',
-        explanation: 'Verdeel 18 koekjes in 2 even grote groepjes. Elk bord krijgt 9 koekjes. De passende deelsom is 18 : 2 = 9.',
+        prompt: 'Pikachu maakt 6 sprongen van telkens 2 vakjes. Op welk vakje komt hij vanaf 0?',
+        options: ['12', '10', '14'],
+        correct: '12',
+        explanation: 'Maak 6 sprongen van 2: 2, 4, 6, 8, 10, 12. Dat zijn 6 groepjes van 2. De passende maalsom is 6 × 2 = 12.',
         tableOfTwo: true
       },
       {
         area: 'language',
-        storyTitle: 'Noors winterkaartje',
-        passage: 'Noor schrijft een kaartje aan Liam. Op het kaartje staat: “Kom zondag om elf uur naar de bib. We luisteren eerst naar een verhaal en maken daarna een winterkaart. Neem je blauwe potlood mee. Papa haalt ons om twaalf uur op.” Noor stopt het kaartje in Liams brievenbus.',
-        prompt: 'Wie is de zender, waar moet Liam zijn en wat moet hij meenemen?',
-        options: ['Noor; in de bib; zijn blauwe potlood.', 'Liam; in de klas; een rode stift.', 'Papa; bij de brievenbus; een leesboek.'],
-        correct: 'Noor; in de bib; zijn blauwe potlood.',
-        explanation: 'Zoek drie stukjes terug: Noor schrijft het kaartje, Liam moet naar de bib en hij moet zijn blauwe potlood meenemen.',
-        challenge: true
+        storyTitle: 'Een uitstap naar de bib',
+        listenGroup: 'vakantiestart-21-december',
+        type: 'text',
+        prompt: 'Welke dag en datum hoor je? Typ beide.',
+        accepted: ['maandag 21 december', 'maandag 21 december 2026', 'maandag, 21 december', 'maandag 21/12'],
+        correct: 'maandag 21 december',
+        explanation: 'Het bericht begint met maandag 21 december. Noem zowel de dag als de datum; ontbrak één van beide, dan was je antwoord nog niet volledig.'
       },
       {
         area: 'explore',
-        prompt: 'Welk voorwerp wordt door een gewone magneet aangetrokken?',
-        options: ['een ijzeren paperclip', 'een houten lepel', 'een plastic dop'],
-        correct: 'een ijzeren paperclip',
-        explanation: 'Een magneet trekt ijzer aan. De paperclip is van ijzer; hout en plastic worden niet aangetrokken.'
+        prompt: 'Liam kijkt naar het noorden. Hij draait twee keer een kwartslag naar rechts. Naar welke richting kijkt hij nu?',
+        options: ['het zuiden', 'het oosten', 'het westen'],
+        correct: 'het zuiden',
+        explanation: 'Eén kwartslag naar rechts brengt hem van noord naar oost. Nog een kwartslag naar rechts brengt hem van oost naar zuid.'
       },
       {
         area: 'math',
-        prompt: 'Kevin De Bruyne legt 8 pionnen klaar. Hoeveel pionnen moet hij erbij leggen om er 13 te hebben?',
-        options: ['5', '4', '6'],
-        correct: '5',
-        explanation: 'Zoek het ontbrekende getal: 8 + 5 = 13. Hij moet er 5 pionnen bij leggen.'
+        prompt: 'Lionel Messi legt al 6 oefenballen klaar. Hoeveel ballen moet hij erbij leggen om er 14 te hebben?',
+        options: ['8', '7', '9'],
+        correct: '8',
+        explanation: 'Zoek het ontbrekende getal: 6 + 8 = 14. Hij moet er 8 ballen bij leggen.'
       },
       {
         area: 'language',
-        prompt: 'Welk woord is een eigenschap in de zin “De warme soep ruikt lekker”?',
-        options: ['warme', 'soep', 'ruikt'],
-        correct: 'warme',
-        explanation: 'Warme vertelt hoe de soep is en is dus een eigenschap. Soep is een zelfstandig naamwoord en ruikt is een werkwoord.'
+        prompt: 'Welke woordgroep heeft het juiste lidwoord en staat in het meervoud?',
+        options: ['de bomen', 'het bomen', 'de boom'],
+        correct: 'de bomen',
+        explanation: 'Meer dan één boom zijn bomen. Bij een meervoud hoort het lidwoord de: de bomen.'
       },
       {
         area: 'explore',
-        prompt: 'Pikachu, Squirtle en Miraidon kiezen elk een andere doos: rood, blauw of groen. Squirtle kiest blauw. Miraidon kiest rood. Pikachu kiest niet rood. Welke kleur kiest Pikachu?',
-        options: ['groen', 'rood', 'blauw'],
-        correct: 'groen',
-        explanation: 'Blauw is al van Squirtle en rood is al van Miraidon. Voor Pikachu blijft alleen groen over.',
+        prompt: 'Bekijk het patroon: 2, 4, 8, 10, 14, ?. Welk getal komt daarna?',
+        options: ['16', '18', '15'],
+        correct: '16',
+        explanation: 'De sprongen wisselen af: +2, dan +4. Na 14 komt opnieuw +2, dus 14 + 2 = 16.',
         challenge: true
       },
       {
         area: 'math',
-        prompt: 'Een getal heeft 1 tiental en 7 eenheden. Je telt er 2 bij. Welk getal krijg je?',
-        options: ['19', '18', '20'],
-        correct: '19',
-        explanation: '1 tiental en 7 eenheden is 17. Daarna reken je 17 + 2 = 19.'
+        prompt: 'In een doos zitten 2 tientallen kaartjes. Liam haalt er 3 kaartjes uit. Hoeveel kaartjes blijven er?',
+        options: ['17', '18', '16'],
+        correct: '17',
+        explanation: '2 tientallen zijn 20 kaartjes. Reken daarna 20 − 3 = 17. Er blijven 17 kaartjes over.'
       },
       {
         area: 'language',
-        prompt: 'Welke twee woorden zijn zelfstandige naamwoorden in de zin “De pipi-pinguïn draagt een warme sok”?',
-        options: ['pinguïn en sok', 'draagt en warme', 'pipi en draagt'],
-        correct: 'pinguïn en sok',
-        explanation: 'Een pinguïn is een dier en een sok is een ding. Daarom zijn pinguïn en sok zelfstandige naamwoorden.'
+        prompt: 'Welk woord maakt de zin juist? “De kaka-kabouter wacht op het ___.”',
+        options: ['plein', 'plijn', 'pleyn'],
+        correct: 'plein',
+        explanation: 'Je schrijft plein met ei. Een plein is een open plaats tussen gebouwen.'
       },
       {
         area: 'explore',
-        prompt: 'Twee rechte lijnen kruisen elkaar één keer, maar niet in een rechte hoek. Hoe heten ze?',
-        options: ['snijdende lijnen', 'evenwijdige lijnen', 'gebogen lijnen'],
-        correct: 'snijdende lijnen',
-        explanation: 'Snijdende lijnen ontmoeten elkaar in één punt. Omdat de hoek niet recht is, zijn ze niet loodrecht snijdend.'
+        prompt: 'Welke combinatie heeft een plant nodig om gezond te groeien?',
+        options: ['water en licht', 'alleen speelgoed', 'een magneet en een steen'],
+        correct: 'water en licht',
+        explanation: 'Een plant heeft onder meer water en licht nodig om te groeien. Speelgoed, een magneet of een steen voeden de plant niet.'
       }
     ]
   }
