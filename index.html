@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#171d25"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-jdIBhwnC6Jl06pW0CTIoTaQUDVgc5ywd/ttLzVwN5qM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#23332d"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-PB0SNskzt3WBAQHyd9XX8FYKU+RUt6if07V/8y7qWcQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
 <style>
 
 :root{
@@ -383,14 +383,218 @@ main{width:100%;max-width:1510px;margin:0 auto;padding:32px 38px 44px;min-width:
 }
 @media(max-width:370px){.training-main{grid-template-columns:minmax(0,1fr) 88px;gap:10px}.level-step strong{font-size:11px}}
 
+
+/* Club interface — quiet paper, ink and a single pine-green accent. */
+:root{--paper:#f0f0eb;--nav:#23332d;--surface:#fffefa;--surface2:#f6f7f1;--ink:#252d27;--muted:#646f64;--line:#d5d9d0;--accent:#356f50;--accent-deep:#24563c;--light:#e8e8d1;--dark:#87a185;--growth:#2d704a;--growth-deep:#e5eee3;--warm:#356f50;--radius:3px;--shadow:none}
+html{color-scheme:light;scrollbar-color:#a6afa2 var(--paper)}
+body{font:15px/1.48 Arial,Helvetica,sans-serif}
+button{border-radius:3px;font-weight:650;transition:background .12s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #347950;outline-offset:3px}
+button.primary{background:var(--accent);color:white;box-shadow:none;border:1px solid var(--accent)}
+button.primary:hover{background:#285e42}
+button.primary:active{transform:none}
+button.secondary{background:transparent;color:var(--ink);border:1px solid #aeb8ac}
+button.secondary:hover{background:#e5ece2;border-color:#789680}
+button.ghost{color:var(--accent)}
+button.ghost:hover{background:#e4e9e0;color:#204e35}
+h1{font-size:30px;font-weight:700;letter-spacing:-.7px;line-height:1.15}
+h2{font-size:20px;letter-spacing:-.35px;font-weight:700}
+h3{font-size:16px}
+.layout{grid-template-columns:206px minmax(0,1fr)}
+.sidebar{border:none;padding:26px 13px 15px;color:#dce7dc}
+.brand{font-size:17px;font-weight:750;color:#f8f8ef;letter-spacing:-.55px;gap:8px;padding:0 6px 31px}
+.brandmark{background:none;color:#f1f3e7;font:32px/1 Georgia,serif;width:28px;height:33px;border-radius:0}
+.brandname{display:block}
+.navlinks{gap:2px;padding-bottom:24px}
+.navlinks button,.modulebtn{color:#d2ddd3;padding:11px 9px;border-radius:2px;font-size:14px;gap:9px;font-weight:560}
+.navlinks button:hover,.modulebtn:hover{background:#30483a;color:white}
+.navlinks button.active,.modulebtn.active{background:#385645;color:#fff;box-shadow:inset 3px 0 #92c19f}
+.navlinks button.active .nav-symbol,.modulebtn.active .number{color:#d5e7d4}
+.nav-symbol{color:#b4c7b8;font-size:18px;width:20px}
+.side-heading{border-top:1px solid #46594d;padding:15px 9px 7px}
+.side-heading strong{font-size:11px;letter-spacing:.65px;color:#b1c3b4}
+.modulebtn{font-size:13px;padding:9px}
+.modulebtn .number{color:#a7bfad;font-size:20px;width:20px}
+.sidefoot{border-top:1px solid #46594d;color:#b2bfb3;font-size:12px;padding:13px 9px 0}
+#profile-state{color:#e2ebe2;font-size:13px;margin:0}
+main{max-width:1250px;padding:32px 38px 44px}
+.hero{margin-bottom:24px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px}
+.hero p{font-size:14px}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.7px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:21px;border-radius:3px;box-shadow:none}
+.welcome{background:#e2eae0;border:1px solid #c1d3c3;padding:12px 16px;box-shadow:none;border-radius:2px}
+.welcome h2{font-size:16px}.welcome p{font-size:13px}
+.progressbar{background:#dce1d7;height:5px;border-radius:0}.progressbar i{border-radius:0}
+.preview,.board{border:1px solid #677b64;border-radius:0;box-shadow:none}
+.preview .tile.mark{background:#d3d9a1;box-shadow:inset 0 0 0 2px #6a805d}
+.boardpanel{background:transparent;border:0;padding:0}
+.board-top{padding:0 0 11px}.boardfoot{padding-top:12px}
+.square:hover,.square:focus-visible{box-shadow:inset 0 0 0 3px #f0df83}
+.square.selected{background:#dcdba1;box-shadow:inset 0 0 0 3px #617e55}
+.square.last{box-shadow:inset 0 0 0 4px #dce299b0}
+.light .coord{color:#627c61}.dark .coord{color:#f0f2dc}
+.piece.w{color:#fffdf1;text-shadow:0 1px 1px #343b33,1px 0 #344034,-1px 0 #344034,0 -1px #344034;-webkit-text-stroke:.35px #344034}
+.piece.b{color:#25342e;text-shadow:0 1px 0 #f1f1dc66;-webkit-text-stroke:.2px #1f2c26}
+.dot{border-color:#879487;background:#fff}.dot.black{background:#2b3630;border-color:#2b3630}
+.gamegrid{grid-template-columns:minmax(320px,1.3fr) minmax(270px,.9fr);gap:30px}
+.taskpanel{border:0;border-left:1px solid var(--line);background:transparent;padding:8px 0 10px 24px;min-height:320px}
+.tasktext{font-size:19px}
+.taskmeta{border-bottom:1px solid var(--line);padding-bottom:10px}
+.pill{color:var(--accent);letter-spacing:.35px}
+.feedback{background:#e6ebe2;color:#435246;border-radius:0;border-left-color:#879b89}
+.feedback.good{background:#e1eee0;color:#275c3c;border-left-color:#4b8359}
+.feedback.bad{background:#f4e3de;color:#8b4234;border-left-color:#ab5c4c}
+.feedback.warning{background:#eeead9;color:#615b38;border-left-color:#a39554}
+.arrow-legend{color:var(--muted)}
+.textgood{color:var(--growth)}.textbad{color:#a74732}
+.promobox{box-shadow:none;border:1px solid var(--line)}
+.movechip{background:#e3e7df;color:#414b42;border-radius:2px}.movechip.current{background:#dbe7db;color:#24563c}
+.account input{background:#fff;color:var(--ink);border:1px solid #aab9aa;border-radius:2px}
+#syncInfo{color:var(--muted)}#authNotice{color:#9e4935}
+.guide-previous,.guide-next{border-radius:0;padding:14px 15px}
+.guide-previous{background:#e2ebdf;border-color:#6a9974}
+.guide-next{background:#e3eae3;border-color:#75917a}
+.guide-label,.guide-next .guide-label{color:var(--accent)}
+.guide-previous p,.guide-next p{color:#4b5c4c}.guide-next h2{color:var(--ink)}
+.lesson ul{color:var(--ink)}
+.lesson-symbol{width:26px;height:28px;background:none;color:var(--accent);font-size:27px;border-radius:0}
+.modulecards{gap:18px}.opening-card{border:0;border-bottom:1px solid var(--line);background:transparent;padding:0 0 18px}
+.opening-card .preview{max-width:none}.opening-card button{justify-self:start}
+.statsgrid .stat{background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;padding:10px 16px}
+.statsgrid .stat:last-child{border-right:0}
+.session-hero{gap:24px}
+.session-earned{border-left:3px solid var(--accent)}
+.session-earned .xp-value{color:var(--accent)}
+.main-progress{grid-template-columns:minmax(0,1.55fr) minmax(235px,.8fr);gap:26px}
+.xp-card{padding:18px;gap:14px}
+.xp-value{font-size:40px;color:var(--ink);letter-spacing:-1.4px}
+.xp-label,.xp-unit{font-size:13px;font-weight:500}
+.growth-arrow{background:none;color:var(--growth);width:auto;height:auto;font:700 33px/1 Arial,sans-serif}
+.xp-today{font-size:13px}
+.xp-trail{height:55px;gap:6px;border-color:var(--line)}
+.xp-column i,.xp-column:last-child i{border:0;border-radius:0;background:#83aa88;opacity:1}
+.xp-column:last-child i{background:var(--accent)}
+.level-card{border:0;background:transparent;padding:21px 0 0;margin-top:24px;border-top:1px solid var(--line)}
+.main-progress .level-card{border-top:0;padding-top:0}
+.level-heading{gap:13px;margin-bottom:16px}
+.level-emblem{background:none;color:var(--accent);width:38px;height:45px;border:0;border-radius:0;font:42px/1 Georgia,serif}
+.level-heading h2{font-size:20px}.level-heading .level-label{display:none}
+.level-heading p{font-size:13px;max-width:65ch}
+.level-rail{gap:0;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+.level-step{position:relative;min-width:0;background:none!important;border:0!important;border-radius:0;color:var(--muted);padding:9px 5px 7px;gap:4px}
+.level-step:before{content:'';height:2px;position:absolute;top:24px;width:100%;left:0;background:#d3d9ce;z-index:0}
+.level-step:first-child:before{left:50%;width:50%}.level-step:last-child:before{width:50%}
+.level-step .glyph{background:var(--paper);color:#788578;z-index:1;position:relative;padding:0 5px;font:30px/1 Georgia,"Segoe UI Symbol",serif}
+.level-step.gained,.level-step.current{color:var(--accent)}
+.level-step.gained .glyph,.level-step.current .glyph{color:var(--accent)}
+.level-step.gained:before{background:#72a27b}
+.level-step strong{font-size:12px;overflow-wrap:normal;word-break:normal;font-weight:650}
+.level-step small{font-size:10px;color:var(--muted)}
+.level-target{font-size:13px}
+.level-detail{font-size:12px}
+.level-target .muted{color:var(--muted);font-size:12px}
+.level-explain summary{font-size:13px}
+.goal-card,.compare-card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:19px 0 0;margin-top:25px}
+.compare-box{border:0;border-left:2px solid #abb8aa;background:transparent;border-radius:0;padding:8px 13px}
+.compare-box.recent.good{border-color:var(--accent)}
+.compare-note{color:var(--muted)}
+.goal-row{gap:12px}
+.goal-row .goal-copy strong{font-size:15px}
+.goal-row .goal-copy .progressbar{max-width:300px}
+/* Overview: one board and a useful working column, no card dashboard. */
+.club-home{max-width:1100px;margin:0 auto}
+.club-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);margin:0 0 22px;padding-bottom:12px}
+.club-title h1{margin:0;font-size:29px}
+.club-title .club-login{font-size:13px;color:var(--muted)}
+.club-top{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.95fr);gap:30px;align-items:start}
+.club-board{min-width:0;max-width:510px}
+.club-board .board-top{font-size:14px;padding-bottom:9px}
+.club-board-button{display:block;padding:0;background:none!important;width:100%;border:0;border-radius:0;text-align:center;cursor:pointer}
+.club-board-button:hover .preview{outline:2px solid var(--accent);outline-offset:3px}
+.club-board-note{color:var(--muted);font-size:12px;margin:7px 0 0}
+.club-work{min-width:0;padding-top:3px}
+.club-work h2{font-size:25px;line-height:1.15;margin:7px 0 9px;letter-spacing:-.65px}
+.club-kicker{font-size:12px;font-weight:650;color:var(--accent)}
+.club-work .prompt{font-size:17px;line-height:1.5;color:var(--ink);max-width:34ch}
+.club-work .reason{font-size:13px;color:var(--muted);margin:10px 0 0}
+.club-work .training-choices{margin:19px 0 0;gap:7px}
+.club-work .training-choices button{min-width:0}
+.club-work .training-choices .primary{padding:12px 13px;flex:1}
+.club-work .training-choices .secondary{padding:11px 12px}
+.club-summary{border-top:1px solid var(--line);margin-top:24px;padding-top:17px}
+.club-summary-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.club-summary-title h3{font-size:15px}
+.club-summary-title button{font-size:12px;padding:3px 0 3px 7px;white-space:nowrap}
+.club-points{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 6px}
+.club-points strong{font-size:39px;font-weight:730;letter-spacing:-1.8px;line-height:1;font-variant-numeric:tabular-nums}
+.club-points small{font-size:13px;color:var(--muted);margin-left:4px}
+.club-points .club-growth{font-size:15px;color:var(--accent);font-weight:700;text-align:right}
+.club-profile{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;line-height:1.3;margin:10px 0}
+.club-profile .symbol{font:28px/1 Georgia,serif;color:var(--accent)}
+.club-profile strong{font-weight:650}
+.club-profile small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.club-summary .progressbar{margin:12px 0 6px}
+.club-target{font-size:12px;color:var(--muted)}
+.club-other{display:flex;flex-direction:column;gap:0}
+.club-action{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:12px 0;min-height:52px;background:transparent;color:var(--ink);text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.club-action:hover{color:var(--accent);background:#e8ece4}
+.club-action strong{font-size:14px;display:block}
+.club-action small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.club-action .arr{font-size:20px;color:var(--accent)}
+.club-bottom{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:30px;margin-top:28px;border-top:1px solid var(--line);padding-top:17px}
+.club-bottom h2{font-size:18px;margin:0 0 6px}
+.club-home .lesson-list{border:0;background:transparent;overflow:visible;padding:0}
+.club-home .lesson-row{grid-template-columns:25px minmax(0,1fr) 64px 14px;gap:9px;display:grid;align-items:center;width:100%;background:transparent;color:var(--ink);border-radius:0;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.club-home .lesson-row:last-child{border-bottom:1px solid var(--line)}
+.club-home .lesson-row:hover{background:#e8ece4;color:var(--accent)}
+.club-home .lesson-copy strong{font-size:14px;font-weight:650;line-height:1.4}
+.club-home .lesson-copy p{font-weight:400;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.club-home .lesson-symbol{font-size:23px}
+.club-home .lesson-row .arr{color:var(--accent);font-size:18px}
+.skill-ticks{display:flex;gap:3px;justify-content:flex-end;align-items:center}
+.skill-ticks i{display:block;width:8px;height:4px;background:#d1d8ce}
+.skill-ticks i.on{background:var(--accent)}
+.club-home .level-card{margin-top:29px}
+.club-bottom .club-action:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:1100px){main{padding:26px 25px 35px}.club-top,.club-bottom{gap:22px}.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:23px 10px 13px}.brand{font-size:16px}.club-work .training-choices button{font-size:13px}.gamegrid{gap:22px}}
+@media(max-width:950px){.club-top{grid-template-columns:minmax(210px,1fr) minmax(220px,1fr);gap:15px}.club-bottom{gap:19px}.club-work .training-choices .secondary{flex:1}.club-work .training-choices .primary{flex:1 0 100%}.main-progress{grid-template-columns:1fr}.gamegrid{grid-template-columns:1fr}.taskpanel{border-left:0;border-top:1px solid var(--line);padding:19px 0 5px;min-height:0}.club-work .prompt{font-size:15px}.club-work h2{font-size:23px}.club-summary{margin-top:18px;padding-top:13px}.club-points strong{font-size:31px}}
+@media(max-width:720px){.layout{display:block}.sidebar{padding:10px 12px 6px}.brand{padding:0 0 5px;font-size:18px;gap:6px}.brandmark{width:27px;height:27px;font-size:27px}.navlinks{gap:1px;padding-bottom:4px}.navlinks button{font-size:13px;padding:9px 8px;gap:5px;width:auto}.navlinks button.active{box-shadow:inset 0 -2px #92c19f}.nav-symbol{width:16px;font-size:16px}main{padding:19px 16px 30px}.club-title{margin-bottom:15px}.club-title h1{font-size:26px}.club-top{grid-template-columns:minmax(0,1fr);gap:14px}.club-board{width:100%;max-width:460px;margin:auto}.club-work{padding-top:0}.club-work .training-choices .primary{flex:1 1 50%}.club-work .training-choices .secondary{flex:1 1 auto}.club-work .prompt{max-width:none}.club-summary{margin-top:20px}.club-bottom{grid-template-columns:1fr;gap:23px;margin-top:22px;padding-top:20px}.club-home .lesson-row{grid-template-columns:25px minmax(0,1fr) 64px 14px}.hero{padding-bottom:12px;margin-bottom:16px}.hero p{font-size:13px}h1{font-size:27px}.panel{padding:16px}.boardpanel{padding:0}.taskpanel{padding:16px 0 0}.level-card,.goal-card,.compare-card{padding:15px 0 0}.level-step strong{font-size:11px;overflow-wrap:anywhere}.level-rail{grid-template-columns:repeat(5,minmax(66px,1fr));gap:0}.level-step:before{top:21px}.level-step .glyph{font-size:26px}.level-step small{font-size:9px}}
+@media(max-width:340px){main{padding:15px 10px}.club-home .lesson-row{grid-template-columns:22px minmax(0,1fr) 43px 12px;gap:5px}.skill-ticks i{width:5px}.nav-symbol{display:none}}
+
+
+.club-home .lesson-desc{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.club-news-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;color:var(--muted);font-size:12px}
+.club-news-link button{padding:5px 0;font-weight:700;font-size:14px}
+.news-page{max-width:1000px;margin:0 auto}
+.news-masthead{border-top:5px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.news-masthead h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-1.3px;font-size:clamp(34px,4vw,48px);margin:0}
+.news-masthead p{font-size:12px;text-align:right}
+.news-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(190px,.75fr);gap:30px}
+.news-feed{min-width:0}
+.news-article{padding:20px 0;border-bottom:1px solid var(--line)}
+.news-meta{font-size:12px;color:var(--accent);font-weight:600;line-height:1.5}
+.news-meta span{color:var(--muted);padding:0 3px}
+.news-article h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:25px;line-height:1.16;letter-spacing:-.4px;margin:6px 0 8px;max-width:28ch}
+.news-article p{font-size:15px;line-height:1.65;color:#454f45}
+.news-article.news-lead h2{font-size:clamp(29px,3vw,39px);max-width:23ch;letter-spacing:-1px;margin:9px 0}
+.news-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.news-links a,.news-aside a{color:var(--accent);font-size:13px;font-weight:650;text-decoration:none}
+.news-links a:hover,.news-aside a:hover{text-decoration:underline}
+.news-aside{margin-top:20px;align-self:start;border-left:1px solid var(--line);padding-left:22px}
+.news-aside h2{font-size:17px;margin-bottom:8px}
+.news-aside ul{list-style:none;padding:0;margin:0}.news-aside li{border-bottom:1px solid var(--line);padding:9px 0;margin:0}
+.news-tip{margin-top:30px}.news-tip p{font-size:14px;margin-bottom:12px}
+.news-tip button{font-size:13px;text-align:left}
+@media(max-width:850px){.news-layout{gap:20px;grid-template-columns:minmax(0,1fr) 175px}.news-aside{padding-left:15px}}
+@media(max-width:720px){.news-layout{grid-template-columns:1fr;gap:0}.news-aside{border-left:0;padding:0;margin-top:20px}.news-masthead{display:block;padding:12px 0}.news-masthead h1{font-size:36px}.news-masthead p{text-align:left;margin-top:5px}.news-article.news-lead h2{font-size:31px}}
 </style></head>
 <body><div class="layout">
 <aside class="sidebar">
- <div class="brand"><span class="brandmark" aria-hidden="true">♞</span><span class="brandname">Schaakacademie<small>Leer schaken</small></span></div>
+ <div class="brand"><span class="brandmark" aria-hidden="true">♞</span><span class="brandname">Schaakacademie</span></div>
  <nav class="navlinks" id="nav" aria-label="Hoofdnavigatie"></nav>
  <div class="side-heading"><strong>Vaardigheden</strong></div>
  <div class="side-list" id="side"></div>
- <div class="sidefoot"><span id="profile-state"></span>Gratis Nederlandstalige schaaktraining</div>
+ <div class="sidefoot"><span id="profile-state"></span></div>
 </aside><main id="main"></main></div>
 <script type="module">
 import {Cloud} from './cloud.mjs';
@@ -591,7 +795,7 @@ function levelCard(detail=false){
  let steps=levels.map((l,i)=>{let state=i<=p.earned?'gained':i===p.earned+1&&p.available?'current':'future',status=i<=p.earned?'Behaald':i===p.earned+1&&p.available?'Jouw doel':!l.skills.length?'Volgt':'Volgende';
  return '<div class="level-step '+state+'" title="'+esc(l.desc)+'"><span class="glyph" aria-hidden="true">'+l.glyph+'</span><strong>'+esc(l.name)+'</strong><small>'+status+'</small></div>'}).join('');
  return '<section class="panel level-card"><div class="level-heading"><span class="level-emblem" aria-hidden="true">'+(current||levels[0]).glyph+'</span><div><div class="level-label">Jouw schaakprofiel</div><h2>'+esc(current?current.name:'Op weg naar Bordlezer')+'</h2><p>'+esc(current?current.desc:levels[0].desc)+'</p></div></div><div class="level-rail">'+steps+'</div>'+
- (target?'<div class="level-target"><strong>'+esc(target.name)+'</strong><span class="muted">'+p.completed+' van '+p.target+' stellingen zelfstandig</span></div><div class="progressbar level-progress" aria-label="Voortgang naar '+esc(target.name)+'"><i style="width:'+p.percent+'%"></i></div><p class="level-detail">Los per vereiste vaardigheid vijf verschillende stellingen zelfstandig op. '+esc(target.desc)+'</p>':'<p class="level-detail">Je hebt de beschikbare basisdenkniveaus behaald. De lessen voor de volgende denkniveaus volgen; train intussen verder.</p>')+
+ (target?'<div class="level-target"><strong>'+esc(target.name)+'</strong><span class="muted">'+p.completed+' van '+p.target+' stellingen zelfstandig opgelost</span></div><div class="progressbar level-progress" aria-label="Voortgang naar '+esc(target.name)+'"><i style="width:'+p.percent+'%"></i></div><p class="level-detail">Los per vereiste vaardigheid vijf verschillende stellingen zelfstandig op. '+esc(target.desc)+'</p>':'<p class="level-detail">Je hebt de beschikbare basisdenkniveaus behaald. De lessen voor de volgende denkniveaus volgen; train intussen verder.</p>')+
  (detail?'<details class="level-explain"><summary>Wat betekenen de denkniveaus?</summary><div class="level-future">'+levels.map((l,i)=>'<div class="resultrow"><div class="n">'+(i+1)+'</div><div class="rest"><strong>'+esc(l.name)+'</strong><small>'+esc(l.desc)+(!l.skills.length?' · lessen volgen':'')+'</small></div></div>').join('')+'</div><p class="smallnote">De denkniveaus zijn oefendoelen van Schaakacademie, geen officiële Elo-rating.</p></details>':'')+'</section>';
 }
 function compareSelf(){
@@ -600,27 +804,32 @@ function compareSelf(){
  let c=candidates[0],a=c.rows.slice(0,5).filter(r=>r.correct).length,b=c.rows.slice(-5).filter(r=>r.correct).length,d=b-a;
  return '<section class="panel compare-card"><h2>Vergelijk jezelf</h2><p>'+esc(c.m.short)+' · zelfstandige oplossingen bij nieuwe stellingen</p><div class="compare-grid"><div class="compare-box"><div class="score-label">Bij het begin</div><div class="value">'+a+' van 5</div><div class="progressbar"><i style="width:'+pct(a,5)+'%"></i></div></div><div class="compare-box recent '+(d>0?'good':'')+'"><div class="score-label">Recent</div><div class="value">'+b+' van 5</div><div class="progressbar"><i style="width:'+pct(b,5)+'%"></i></div></div></div><div class="compare-change '+(d<=0?'neutral':'')+'">'+(d>0?'↗ '+d+' meer zelfstandig opgelost':d===0?'Je blijft op hetzelfde resultaat.':'Dit oefenthema verdient nog aandacht.')+'</div><p class="compare-note">Eerste vijf en recentste vijf nieuwe stellingen binnen hetzelfde thema. De opgaven kunnen in moeilijkheid verschillen.</p></section>';
 }
-function nav(){let links=[['home','Overzicht','⌂'],['openings','Openingen','♝'],['progress','Voortgang','▥'],['about','Leermethode','≡'],['account','Aanmelden','○']];const pageActive=v=>view===v||(v==='openings'&&view==='guide');$('#nav').innerHTML=links.map(([v,t,g])=>'<button class="'+(pageActive(v)?'active':'')+'"'+(pageActive(v)?' aria-current="page"':'')+' data-nav="'+v+'"><span class="nav-symbol" aria-hidden="true">'+g+'</span><span '+(v==='account'?'id="identity"':'')+'>'+t+'</span></button>').join('');
+function nav(){let links=[['home','Trainen','♞'],['openings','Openingen','♝'],['news','Schaaknieuws','≡'],['progress','Voortgang','↗'],['about','Leermethode','≡'],['account','Aanmelden','○']];const pageActive=v=>view===v||(v==='openings'&&view==='guide');$('#nav').innerHTML=links.map(([v,t,g])=>'<button class="'+(pageActive(v)?'active':'')+'"'+(pageActive(v)?' aria-current="page"':'')+' data-nav="'+v+'"><span class="nav-symbol" aria-hidden="true">'+g+'</span><span '+(v==='account'?'id="identity"':'')+'>'+t+'</span></button>').join('');
 $('#side').innerHTML=modules.map(m=>{let s=skillGoal(m.id);return '<button class="modulebtn '+(active===m.id?'active':'')+'" data-module="'+m.id+'"'+(active===m.id?' aria-current="page"':'')+'><span class="number" aria-hidden="true">'+(s.done?'✓':moduleGlyphs[m.id])+'</span><span class="modtitle">'+esc(m.short)+'</span></button>'}).join('');
 document.querySelectorAll('[data-nav]').forEach(x=>x.onclick=()=>go(x.dataset.nav));status();document.querySelectorAll('[data-module]').forEach(x=>x.onclick=()=>showModule(x.dataset.module))}
 
 function go(v){session=null;active=null;view=v;guide=null;render()}
-function render(){nav();if(view==='home')home();else if(view==='progress')progress();else if(view==='about')about();else if(view==='module')modPage();else if(view==='train')trainPage();else if(view==='results')resultsPage();else if(view==='openings')openingsPage();else if(view==='guide')guidePage();else if(view==='account')account();status()}
+function render(){nav();if(view==='home')home();else if(view==='progress')progress();else if(view==='news')newsPage();else if(view==='about')about();else if(view==='module')modPage();else if(view==='train')trainPage();else if(view==='results')resultsPage();else if(view==='openings')openingsPage();else if(view==='guide')guidePage();else if(view==='account')account();status()}
 function btn(id,label,cls='primary'){return '<button id="'+id+'" class="'+cls+'">'+label+'</button>'}
 function bind(id,fn){let e=document.getElementById(id);if(e)e.onclick=fn}
 function header(title,desc,ey=''){return '<div class="hero"><div>'+(ey?'<div class="eyebrow">'+esc(ey)+'</div>':'')+'<h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></div>'}
-function previewBoard(s,marked=[],label='Voorbeeldstelling'){return '<div class="preview" role="img" aria-label="'+esc(label)+'">'+s.b.map((p,i)=>'<div aria-hidden="true" class="tile '+((i%8+Math.floor(i/8))%2?'dark':'light')+(marked.includes(i)?' mark':'')+'">'+(p?'<span class="piece '+color(p)+'">'+symbols[p]+'</span>':'')+'</div>').join('')+'</div>'}
+function previewBoard(s,marked=[],label='Voorbeeldstelling',flip=false){let order=Array.from({length:64},(_,i)=>flip?63-i:i);return '<div class="preview" role="img" aria-label="'+esc(label)+'">'+order.map(i=>{let p=s.b[i];return '<div aria-hidden="true" class="tile '+((i%8+Math.floor(i/8))%2?'dark':'light')+(marked.includes(i)?' mark':'')+'">'+(p?'<span class="piece '+color(p)+'">'+symbols[p]+'</span>':'')+'</div>'}).join('')+'</div>'}
 function previewOpening(g,n=5){let s=parse(START),last=[];for(const [a] of g.line.slice(0,n)){let m=move(s,a);if(!m)break;last=[m.f,m.t];s=play(s,m)}return previewBoard(s,last,g.title+' — openingsstelling')}
 
 function home(){
  let pause=continuation(),r=suggest(),errors=all.filter(p=>history.attempts[p.id]&&!history.attempts[p.id].last).length;
- let rows=modules.map(m=>{let g=skillGoal(m.id);return '<div class="lesson-row"><span class="lesson-symbol" aria-hidden="true">'+moduleGlyphs[m.id]+'</span><div class="lesson-copy"><strong>'+esc(m.title.replace(/^\d+\. /,''))+'</strong><p>'+esc(m.skill)+'</p></div><div class="skill-goal '+(g.done?'goal-done':'')+'">'+(g.done?'Doel behaald':g.step?'In training':'')+'</div><button class="secondary" data-open="'+m.id+'">Open les</button></div>'}).join('');
- $('#main').innerHTML=header('Jouw schaaktraining','Iedere training brengt je een stap verder.')
- +(pause?'<div class="welcome"><div><h2>Welkom terug</h2><p>Je kunt je vorige training verderzetten.</p></div>'+btn('resume','Ga verder')+'</div>':'')
- +'<div class="main-progress"><section class="panel training-card"><div class="training-main"><div><div class="training-kicker">Je persoonlijke training</div><h2>'+esc(r.m.short==='Mat'?'Matpatronen':r.m.short)+'</h2><p>'+esc(r.m.skill)+'</p><p class="training-detail">'+esc(r.reason)+'</p></div>'+previewOpening(guides[0])+'</div><div class="training-choices">'+btn('daily','Oefen 5 stellingen')+btn('longer','Oefen 10 stellingen','secondary')+'</div></section>'+xpCard()+'</div>'
- +levelCard()
- +'<div class="home-lower"><section><div class="section-title"><h2>Vaardigheden</h2></div><div class="panel lesson-list">'+rows+'</div></section><section><div class="section-title"><h2>Andere trainingen</h2></div><div class="panel quick-list"><div class="quick"><h3>Niveautoets</h3><p>Probeer 12 stellingen zonder hints. Ontdek waar je best begint.</p>'+btn('diagnostic','Start niveautoets','secondary')+'</div><div class="quick"><h3>Herhaal je fouten</h3><p>'+(errors?'Bekijk stellingen die je eerder nog niet zelfstandig kon oplossen.':'Je volgende herhaling verschijnt zodra je een stelling mist.')+'</p>'+btn('review','Herhaal opgaven','secondary')+'</div><div class="quick"><h3>Gemengde tactiek</h3><p>Vind zelf het patroon: mat of materiaalwinst.</p>'+btn('mixed','Oefen gemengd','secondary')+'</div><div class="quick"><h3>Openingslessen</h3><p>Leer waarom de eerste zetten werken.</p>'+btn('homeOpenings','Bekijk openingen','secondary')+'</div></div></section></div>';
- bind('resume',resume);bind('daily',()=>startPersonal(5));bind('longer',()=>startPersonal(10));bind('diagnostic',()=>start('diagnostic',modules.flatMap(m=>shuffle(getMod(m.id)).slice(0,2))));bind('mixed',()=>startMixed());bind('review',review);bind('homeProgress',()=>go('progress'));bind('homeOpenings',()=>go('openings'));document.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>showModule(e.dataset.open))
+ let dailySet=personalSet(r.id,10),q=dailySet[0],s=parse(q.fen),e=experience(),p=levelProfile(),currentLevel=p.earned>=0?levels[p.earned]:null;
+ let name=currentLevel?currentLevel.name:'Op weg naar Bordlezer';
+ let rows=modules.map(m=>{let g=skillGoal(m.id);return '<button class="lesson-row" data-open="'+m.id+'"><span class="lesson-symbol" aria-hidden="true">'+moduleGlyphs[m.id]+'</span><span class="lesson-copy"><strong>'+esc(m.short==='Mat'?'Matpatronen':m.short)+'</strong><span class="lesson-desc">'+esc(m.skill)+'</span></span><span class="skill-ticks" aria-label="'+g.step+' van '+TARGET+' zelfstandig opgelost">'+Array.from({length:TARGET},(_,i)=>'<i class="'+(i<g.step?'on':'')+'"></i>').join('')+'</span><span class="arr" aria-hidden="true">›</span></button>'}).join('');
+ let action=(id,title,desc)=>'<button class="club-action" id="'+id+'"><span><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span><span class="arr" aria-hidden="true">›</span></button>';
+ $('#main').innerHTML='<div class="club-home"><div class="club-title"><h1>Trainen</h1></div>'
+ +(pause?'<div class="welcome"><div><h2>Training hervatten</h2><p>Ga verder waar je gebleven was.</p></div>'+btn('resume','Ga verder')+'</div>':'')
+ +'<div class="club-top"><section class="club-board"><div class="board-top"><span class="turnpill"><span class="dot '+(s.c==='b'?'black':'')+'"></span>'+(s.c==='w'?'Wit aan zet':'Zwart aan zet')+'</span><span class="subtext">Oefenstelling</span></div><button id="boardPreview" class="club-board-button" aria-label="Begin met deze stelling">'+previewBoard(s,[],'Eerste oefenstelling',s.c==='b')+'</button><p class="club-board-note">Klik op het bord om te beginnen.</p></section>'
+ +'<section class="club-work"><div class="club-kicker">Aanbevolen training</div><h2>'+esc(r.m.short==='Mat'?'Matpatronen':r.m.short)+'</h2><p class="prompt">'+esc(q.prompt)+'</p><p class="reason">'+esc(r.m.skill)+'</p><div class="training-choices">'+btn('daily','Oefen 5 stellingen')+btn('longer','Oefen 10 stellingen','secondary')+'</div>'
+ +'<div class="club-summary"><div class="club-summary-title"><h3>Mijn voortgang</h3>'+btn('homeProgress','Alles bekijken ›','ghost')+'</div><div class="club-points"><div><strong>'+fmt(e.total)+'</strong><small>punten</small></div><span class="club-growth">↗ '+(e.today?'+'+fmt(e.today)+' vandaag':'Vandaag trainen')+'</span></div><div class="club-profile"><span class="symbol" aria-hidden="true">'+(currentLevel||levels[0]).glyph+'</span><div><strong>'+esc(name)+'</strong><small>'+esc(p.available?p.next.desc:'Basisdenkniveaus behaald')+'</small></div></div>'+(p.available?'<div class="progressbar"><i style="width:'+p.percent+'%"></i></div><div class="club-target">'+p.completed+' van '+p.target+' zelfstandig opgelost</div>':'')+'</div></section></div>'
+ +'<div class="club-bottom"><section><h2>Vaardigheden</h2><div class="lesson-list">'+rows+'</div></section><section><h2>Meer trainen</h2><div class="club-other">'+action('diagnostic','Start niveautoets','Ontdek waar je best begint')+action('review','Herhaal je fouten',errors?'Eerdere gemiste stellingen':'Nog geen gemiste stellingen')+action('mixed','Gemengde tactiek','Herken het patroon zelf')+action('homeOpenings','Openingslessen','Begrijp de eerste zetten')+'</div><div class="club-news-link"><button id="homeNews" class="ghost">Schaaknieuws ›</button><span>Uit de schaakwereld</span></div></section></div>'+levelCard()+'</div>';
+ let begin=n=>{active=r.id;start('practice',dailySet.slice(0,n))};
+ bind('resume',resume);bind('daily',()=>begin(5));bind('boardPreview',()=>begin(5));bind('longer',()=>begin(10));bind('diagnostic',()=>start('diagnostic',modules.flatMap(m=>shuffle(getMod(m.id)).slice(0,2))));bind('mixed',()=>startMixed());bind('review',review);bind('homeProgress',()=>go('progress'));bind('homeOpenings',()=>go('openings'));bind('homeNews',()=>go('news'));document.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>showModule(x.dataset.open))
 }
 function showModule(id){view='module';active=id;session=null;render()}
 
@@ -779,14 +988,14 @@ function resultsPage(){
 function progress(){
  let e=experience(),p=levelProfile(),goalRows=modules.map(m=>{let g=skillGoal(m.id);return '<div class="goal-row"><span class="lesson-symbol" aria-hidden="true">'+moduleGlyphs[m.id]+'</span><div class="goal-copy"><strong>'+esc(m.short)+'</strong><small>'+(g.done?'Oefendoel behaald':g.step+' van '+TARGET+' verschillende stellingen zelfstandig juist')+'</small><div class="progressbar"><i style="width:'+g.pct+'%"></i></div></div><span class="goal-value '+(g.done?'goal-done':'')+'">'+(g.done?'✓':'')+'</span><button class="secondary" data-reviewmod="'+m.id+'">Oefenen</button></div>'}).join('');
  let sessions=history.sessions.slice(-6).reverse().map(x=>'<div class="resultrow"><div class="n">'+x.correct+'/'+x.total+'</div><div class="rest"><strong>'+esc(({diagnostic:'Niveautoets',practice:'Gericht oefenen',test:'Moduletoets',mixed:'Gemengde training',review:'Fouten herhalen'})[x.mode]||x.mode)+'</strong><small>'+new Date(x.ts).toLocaleDateString('nl-BE')+'</small></div></div>').join('');
- $('#main').innerHTML=header('Jouw ontwikkeling','Zie wat je hebt geleerd en waar je naartoe werkt.')+'<div class="main-progress"><div>'+levelCard(true)+'</div>'+xpCard(false)+'</div>'+compareSelf()+'<section class="panel goal-card"><h2>Je vaardigheden</h2><p class="smallnote">Je oefendoel: vijf verschillende stellingen zelfstandig juist per vaardigheid.</p>'+goalRows+'</section><section class="panel lesson"><h2>Recente trainingen</h2><div class="results">'+(sessions||'<p>Hier verschijnen je voltooide trainingen.</p>')+'</div></section><section class="panel account-status"><div><h2>Jouw account</h2><p id="syncInfo" aria-live="polite"></p></div>'+btn('toAccount',owner?'Account beheren':'Aanmelden voor synchronisatie','secondary')+'</section>'
+ $('#main').innerHTML=header('Mijn voortgang','Ervaringspunten, denkniveau en resultaten.')+'<div class="main-progress"><div>'+levelCard(true)+'</div>'+xpCard(false)+'</div>'+compareSelf()+'<section class="panel goal-card"><h2>Je vaardigheden</h2><p class="smallnote">Je oefendoel: vijf verschillende stellingen zelfstandig juist per vaardigheid.</p>'+goalRows+'</section><section class="panel lesson"><h2>Recente trainingen</h2><div class="results">'+(sessions||'<p>Hier verschijnen je voltooide trainingen.</p>')+'</div></section><section class="panel account-status"><div><h2>Jouw account</h2><p id="syncInfo" aria-live="polite"></p></div>'+btn('toAccount',owner?'Account beheren':'Aanmelden voor synchronisatie','secondary')+'</section>'
 +'<div class="panel lesson"><h2>Gegevens</h2><p>'+ (owner?'Je kunt een reservekopie downloaden of eerdere resultaten samenvoegen.':storage?'Je resultaten staan in deze browser.':'Browseropslag is niet beschikbaar.')+'</p><div class="controls">'+btn('backup','Exporteer voortgang','secondary')+btn('restore','Importeer voortgang','secondary')+(owner?'':btn('reset','Wis lokale voortgang','secondary'))+'</div><input type="file" id="importfile" accept=".json,application/json" hidden></div>';document.querySelectorAll('[data-reviewmod]').forEach(e=>e.onclick=()=>showModule(e.dataset.reviewmod));bind('toAccount',()=>go('account'));bind('backup',()=>{let a=document.createElement('a');let u=URL.createObjectURL(new Blob([JSON.stringify(history,null,2)],{type:'application/json'}));a.href=u;a.download='Marc_Schaakacademie_voortgang.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});bind('restore',()=>$('#importfile').click());$('#importfile').onchange=async e=>{try{let h=JSON.parse(await e.target.files[0].text());if(!h.attempts||!Array.isArray(h.log)||!Array.isArray(h.sessions)||!Object.values(h.attempts).every(x=>typeof x.first==='boolean'&&typeof x.last==='boolean'&&Number.isFinite(x.count))||!h.log.every(x=>typeof x.correct==='boolean'&&byId(x.id))||!h.sessions.every(x=>Number.isFinite(x.total)&&Number.isFinite(x.correct)&&Number.isFinite(x.ts)))throw Error();history=merge(history,h);save();progress();status()}catch{alert('Dit is geen geldige voortgangsbackup.')}};bind('reset',()=>{if(confirm('Alle voortgang definitief wissen?')){history=empty();save();progress();status()}})}
 const guides=[
 {title:'Italiaanse opening',desc:'Ontwikkelen, centrum bezetten en rokeren.',line:[['e2e4','Wit neemt ruimte in het centrum en opent lijnen voor dame en loper.'],['e7e5','Zwart beantwoordt de centrumclaim.'],['g1f3','Ontwikkel het paard en val e5 aan.'],['b8c6','Zwart ontwikkelt en verdedigt e5.'],['f1c4','De loper richt zich op f7 en ontwikkelt naar een actief veld.'],['g8f6','Zwart ontwikkelt het paard naar f6, waar het de witte pion op e4 aanvalt.'],['d2d3','Wit speelt d3 om de pion op e4 te verdedigen tegen het zwarte paard op f6. D2 komt vrij, waardoor de loper op c1 zich kan ontwikkelen.'],['f8c5','Zwart brengt de loper naar c5 en zet zo druk op de witte pion op f2.'],['e1g1','Rokade brengt de koning in veiligheid.']]},
 {title:'Londonsysteem',desc:'Een stevige ontwikkeling met herkenbare structuur.',line:[['d2d4','Wit bezet het centrum.'],['d7d5','Zwart claimt eveneens centrumruimte.'],['g1f3','Ontwikkel het paard naar een centraal veld.'],['g8f6','Zwart doet hetzelfde.'],['c1f4','Ontwikkel de loper buiten de pionnenstructuur.'],['e7e6','Zwart opent de diagonaal van zijn loper.'],['e2e3','Wit ondersteunt d4.'],['f8d6','Zwart ontwikkelt actief en kan de loper op f4 aanvallen.'],['f4g3','Wit trekt de loper terug naar g3. Zwart kan de loper daar nog wel slaan, maar dan kan de witte pion op h2 terugslaan.']]},
 {title:'Siciliaanse Najdorf',desc:'Begrijp het ontstaan van de Najdorf; geen variantenstampen.',line:[['e2e4','Wit bezet het centrum.'],['c7c5','Zwart bestrijdt d4 met de c-pion.'],['g1f3','Wit ontwikkelt en bereidt d4 voor.'],['d7d6','Zwart ondersteunt e5 en bereidt ontwikkeling voor.'],['d2d4','Wit opent het centrum.'],['c5d4','Zwart ruilt zijn flankpion tegen een centrumpion.'],['f3d4','Wit herneemt met het paard.'],['g8f6','Zwart ontwikkelt en valt e4 aan.'],['b1c3','Wit verdedigt e4.'],['a7a6','De Najdorf: zwart voorkomt onder meer Nb5 (paard naar b5) en houdt ...e5 en ...b5 als mogelijkheden open.']] }
 ];
-function openingsPage(){$('#main').innerHTML=header('Openingen begrijpen','Leer de ideeën achter de eerste zetten, stap voor stap.')+'<div class="modulecards openings-grid">'+guides.map((g,i)=>'<section class="panel modulecard opening-card">'+previewOpening(g,g.line.length)+'<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><button class="primary" data-guide="'+i+'">Start openingsles</button></section>').join('')+'</div><div class="panel lesson"><h2>De drie basisdoelen</h2><ul><li>Vraag welke velden je controleert in het centrum.</li><li>Ontwikkel je lichte stukken naar actieve velden.</li><li>Breng je koning in veiligheid, zonder concrete tactische dreigingen te negeren.</li></ul></div>';document.querySelectorAll('[data-guide]').forEach(e=>e.onclick=()=>startGuide(+e.dataset.guide))}
+function openingsPage(){$('#main').innerHTML=header('Openingen','Speel de zetten en leer waarom ze werken.')+'<div class="modulecards openings-grid">'+guides.map((g,i)=>'<section class="panel modulecard opening-card">'+previewOpening(g,g.line.length)+'<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><button class="primary" data-guide="'+i+'">Start openingsles</button></section>').join('')+'</div><div class="panel lesson"><h2>De drie basisdoelen</h2><ul><li>Vraag welke velden je controleert in het centrum.</li><li>Ontwikkel je lichte stukken naar actieve velden.</li><li>Breng je koning in veiligheid, zonder concrete tactische dreigingen te negeren.</li></ul></div>';document.querySelectorAll('[data-guide]').forEach(e=>e.onclick=()=>startGuide(+e.dataset.guide))}
 
 function startGuide(i){guide=guides[i];guideIndex=0;view='guide';position=parse(START);flipped=false;selected=-1;last=[];solved=false;feedback=null;render()}
 function guidePage(){
@@ -802,7 +1011,24 @@ function guidePage(){
  $('#main').innerHTML=header(guide.title,guide.desc,'Openingsles')+'<div class="gamegrid">'+boardPanel()+'<div class="panel taskpanel"><span class="pill">'+guideIndex+'/'+guide.line.length+' zetten gespeeld</span>'+prevCard+nextCard+warning+'<div class="controls guide-controls">'+(!end?btn('auto','Speel volgende zet','primary'):'')+btn('back','Vorige stelling','secondary')+btn('restart','Opnieuw','secondary')+'</div><div class="movechips">'+chips+'</div></div></div><div class="footerline"><button class="ghost" id="backOpening">Alle openingen</button></div>';
  bindBoard();bind('auto',()=>{if(!end)submitMove(move(position,step[0]))});bind('back',()=>{if(!guideIndex)return;guideIndex--;position=parse(START);last=[];for(let i=0;i<guideIndex;i++){let m=move(position,guide.line[i][0]);position=play(position,m);last=[m.f,m.t]}feedback=null;selected=-1;guidePage()});bind('restart',()=>startGuide(guides.indexOf(guide)));bind('backOpening',()=>go('openings'));
 }
-function about(){$('#main').innerHTML=header('De leermethode','Gebaseerd op progressieve vaardigheidstraining, niet op openingsvarianten uit het hoofd leren.')+'<div class="panel"><h2>Hoe je oefent</h2><ol><li><strong>Begrijp:</strong> lees de vuistregel en bekijk een uitgewerkt voorbeeld.</li><li><strong>Train:</strong> oefen dezelfde vaardigheid in verschillende stellingen. Eerst zonder hint, dan met hulp indien nodig.</li><li><strong>Toets:</strong> probeer tien oefeningen zonder hints. Alleen de eerste legale zet telt.</li><li><strong>Herhaal:</strong> herhaal gemiste stellingen en gemengde opgaven op verschillende dagen.</li><li><strong>Transfer:</strong> controleer in je eigen partijen of je dezelfde patronen ziet.</li></ol><h2>Bronnen en ontwerp</h2><p>De opbouw is geïnspireerd door de openbare beschrijvingen van de officiële Stappenmethode van Brunia en Van Wijgerden: eerst bordzicht en basisvaardigheden, daarna tactiek en gemengde oefeningen. Daarnaast sluiten de toegankelijke uitleg en instructieve voorbeelden aan bij de opzet van algemene boeken als De Schaakbijbel en Winnen met schaken. De teksten, voorbeeldstellingen en oefeningen in deze app zijn eigen materiaal, niet overgenomen uit die boeken.</p><ul><li><a href="https://schaken.nl/over-schaken/schaken-leren/" target="_blank" rel="noopener">KNSB — Schaken leren</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap1" target="_blank" rel="noopener">Stappenmethode — Stap 1</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap2" target="_blank" rel="noopener">Stappenmethode — Stap 2</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap2/werkboek-stap-2-mix" target="_blank" rel="noopener">Stap 2 mix</a></li></ul><h2>Ervaringspunten en denkniveaus</h2><p>Je krijgt vijf ervaringspunten als je een nieuwe stelling afrondt, vijftien extra wanneer je die voor het eerst zelfstandig oplost en vijf extra wanneer je een eerdere fout voor het eerst overwint. Je kunt daarnaast maximaal drie keer per stelling drie punten verdienen voor een zelfstandige herhaling na minstens 24 uur. Zo telt leren mee, maar eindeloos dezelfde stelling herhalen niet. De punten gaan nooit achteruit.</p><p style="margin-top:10px">Je denkniveau wordt bepaald door aantoonbare oefendoelen: Bordlezer vereist vijf verschillende zelfstandige oplossingen bij bordzicht en mat; Vooruitdenker daarnaast vijf bij verdediging, dubbele aanval en penning. De volgende denkniveaus krijgen later hun eigen lessen en toetsen. Punten en denkniveau zijn geen Elo.</p><h2>Wat meet deze app?</h2><p>Een correcte eerste legale zet zonder hint. Een fout antwoord of het bekijken van de oplossing telt niet als zelfstandig correct. Het oefendoel van 8 verschillende correcte antwoorden binnen de laatste 10 pogingen is een lokaal gekozen streefcriterium, geen officiële schaaknorm of Elo-voorspelling.</p><p style="margin-top:10px">De oefenstellingen zijn bewust samengestelde mini-opdrachten, geen fragmenten uit echte partijen. De antwoorden voldoen aan het concrete gestelde doel; dat is niet altijd de beste enginezet in een volledige partij. De eindspelmodule biedt alleen promotie en elementair mat in één, geen volledige eindspeltheorie. Er is geen AI-tegenstander of live koppeling met Chess.com.</p></div><div class="panel lesson"><h2>Dagelijkse sessie</h2><ul><li>10 minuten: herhaal fouten.</li><li>15 minuten: gerichte module of toets.</li><li>Speel één langzame rapidpartij (15+10 als je tijd hebt).</li><li>Analyseer drie kritieke momenten: dreiging, kandidaat-zet, alternatief.</li></ul></div>'}
+
+const defaultNews={"updated":"2026-12-26","articles":[{"date":"2026-12-14","section":"Wereldkampioenschappen","title":"Vijf dagen topschaak in Istanbul","summary":"Van 26 tot en met 30 december strijden de beste snelschakers om vier wereldtitels. Eerst rapid, daarna blitz. Een mooie gelegenheid om te zien hoe topspelers ook onder tijdsdruk blijven opletten voor dreigingen.","source":"FIDE","url":"https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/","extra":{"label":"Wie doet er mee?","url":"https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields"}},{"date":"2026-12-21","section":"België","title":"Het Belgisch kampioenschap komt naar Mechelen","summary":"De Koninklijke Mechelse Schaakkring organiseert het BK van 2027. De officiële toernooisite is online; de praktische inschrijvingsinformatie volgt.","source":"Koninklijke Belgische Schaakbond","url":"https://blog.frbe-kbsb-ksb.be/blog/2027-belgian-chess-championship-website-now-live/"},{"date":"2026-12-10","section":"Wereldkampioen","title":"Een nieuwe naam op de schaaktroon: Sindarov","summary":"De 21-jarige Javokhir Sindarov versloeg Gukesh in het WK met 7½–5½. De laatste partij eindigde in remise na een spannende strijd. Speel die partij eens na: zoek een moment waarop je met wit of zwart zelf anders zou hebben gespeeld.","source":"FIDE","url":"https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/","extra":{"label":"Speel partij 13 na","url":"https://worldchampionship.fide.com/game13"}},{"date":"2026-12-04","section":"Nederland","title":"Zelf schaken in Wijk aan Zee","summary":"Tata Steel breidt het programma voor liefhebbers uit: op 23 januari 2027 is er een nieuw blitztoernooi en op 30 januari volgt rapid. Ook zonder grootmeestertitel kun je zo deelnemen aan het schaakfeest.","source":"Tata Steel Chess","url":"https://tatasteelchess.com/en/news-media/tata-steel-chess-tournament-2027-expands-programme-new-blitz-tournament"},{"date":"2026-12-01","section":"Jeugdschaak","title":"Van het schoolbord naar het WK","summary":"Zestien schoolteams spelen van 25 tot en met 30 december in Istanbul hun wereldfinale, in hetzelfde complex als de rapid- en blitzkampioenschappen van de grootmeesters. Zo komen de toekomstige en huidige sterren letterlijk samen.","source":"FIDE","url":"https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/"}]};
+let newsData=defaultNews,newsLoaded=false,newsLoading=false;
+function safeNewsUrl(url){try{let u=new URL(url);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function cleanNews(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.updated)||!Array.isArray(d.articles)||!d.articles.length)throw Error('Ongeldige nieuwseditie');return {updated:d.updated,articles:d.articles.filter(a=>a&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.section==='string'&&typeof a.source==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)&&safeNewsUrl(a.url)).slice(0,20)}}
+function newsDate(d){return new Date(d+'T12:00:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}
+function newsLink(url,label){let safe=safeNewsUrl(url);return safe?'<a href="'+esc(safe)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' <span aria-hidden="true">↗</span></a>':''}
+function newsArticle(a,lead=false){return '<article class="news-article '+(lead?'news-lead':'')+'"><div class="news-meta">'+esc(a.section)+' <span>·</span> '+esc(newsDate(a.date))+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p><div class="news-links">'+newsLink(a.url,a.source)+(a.extra?newsLink(a.extra.url,a.extra.label):'')+'</div></article>'}
+function newsPage(){
+ let d=newsData,articles=d.articles;
+ $('#main').innerHTML='<div class="news-page"><header class="news-masthead"><h1>Schaaknieuws</h1><p>Bijgewerkt op '+esc(newsDate(d.updated))+'</p></header><div class="news-layout"><section class="news-feed">'+articles.map((a,i)=>newsArticle(a,i===0)).join('')+'</section><aside class="news-aside"><section><h2>Volg het schaken</h2><ul><li>'+newsLink('https://www.fide.com/news/','FIDE')+'</li><li>'+newsLink('https://www.chess.com/news','Chess.com')+'</li><li>'+newsLink('https://blog.frbe-kbsb-ksb.be/','Belgische Schaakbond')+'</li><li>'+newsLink('https://schaken.nl/','Nederlandse Schaakbond')+'</li></ul></section><section class="news-tip"><h2>Zelf aan zet</h2><p>Kijk een grootmeesterpartij na en probeer vóór elke zet zelf een goede zet te vinden.</p><button id="newsTrain" class="secondary">Terug naar je eigen training</button></section></aside></div></div>';
+ bind('newsTrain',()=>go('home'));
+ if(!newsLoaded&&!newsLoading&&typeof location!=='undefined'&&location.protocol!=='file:'&&typeof fetch==='function'){
+  newsLoading=true;fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{let validated=cleanNews(data);if(validated.articles.length)newsData=validated;}).catch(()=>{}).finally(()=>{newsLoaded=true;newsLoading=false;if(view==='news')newsPage()})
+ }
+}
+
+function about(){$('#main').innerHTML=header('De leermethode','Gebaseerd op progressieve vaardigheidstraining, niet op openingsvarianten uit het hoofd leren.')+'<div class="panel"><h2>Hoe je oefent</h2><ol><li><strong>Begrijp:</strong> lees de vuistregel en bekijk een uitgewerkt voorbeeld.</li><li><strong>Train:</strong> oefen dezelfde vaardigheid in verschillende stellingen. Eerst zonder hint, dan met hulp indien nodig.</li><li><strong>Toets:</strong> probeer tien oefeningen zonder hints. Alleen de eerste legale zet telt.</li><li><strong>Herhaal:</strong> herhaal gemiste stellingen en gemengde opgaven op verschillende dagen.</li><li><strong>Pas toe:</strong> controleer in je eigen partijen of je dezelfde patronen ziet.</li></ol><h2>Bronnen en ontwerp</h2><p>De opbouw is geïnspireerd door de openbare beschrijvingen van de officiële Stappenmethode van Brunia en Van Wijgerden: eerst bordzicht en basisvaardigheden, daarna tactiek en gemengde oefeningen. Daarnaast sluiten de toegankelijke uitleg en instructieve voorbeelden aan bij de opzet van algemene boeken als De Schaakbijbel en Winnen met schaken. De teksten, voorbeeldstellingen en oefeningen in deze app zijn eigen materiaal, niet overgenomen uit die boeken.</p><ul><li><a href="https://schaken.nl/over-schaken/schaken-leren/" target="_blank" rel="noopener">KNSB — Schaken leren</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap1" target="_blank" rel="noopener">Stappenmethode — Stap 1</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap2" target="_blank" rel="noopener">Stappenmethode — Stap 2</a></li><li><a href="https://www.stappenmethode.nl/lesmateriaal/stap2/werkboek-stap-2-mix" target="_blank" rel="noopener">Stap 2 mix</a></li></ul><h2>Ervaringspunten en denkniveaus</h2><p>Je krijgt vijf ervaringspunten als je een nieuwe stelling afrondt, vijftien extra wanneer je die voor het eerst zelfstandig oplost en vijf extra wanneer je een eerdere fout voor het eerst overwint. Je kunt daarnaast maximaal drie keer per stelling drie punten verdienen voor een zelfstandige herhaling na minstens 24 uur. Zo telt leren mee, maar eindeloos dezelfde stelling herhalen niet. De punten gaan nooit achteruit.</p><p style="margin-top:10px">Je denkniveau wordt bepaald door aantoonbare oefendoelen: Bordlezer vereist vijf verschillende zelfstandige oplossingen bij bordzicht en mat; Vooruitdenker daarnaast vijf bij verdediging, dubbele aanval en penning. De volgende denkniveaus krijgen later hun eigen lessen en toetsen. Punten en denkniveau zijn geen Elo.</p><h2>Wat meet deze app?</h2><p>Een correcte eerste legale zet zonder hint. Een fout antwoord of het bekijken van de oplossing telt niet als zelfstandig correct. De oefendoelen zijn lokaal gekozen leermijlpalen, geen officiële schaaknorm of Elo-voorspelling.</p><p style="margin-top:10px">De oefenstellingen zijn bewust samengestelde mini-opdrachten, geen fragmenten uit echte partijen. De antwoorden voldoen aan het concrete gestelde doel; dat is niet altijd de beste enginezet in een volledige partij. De eindspelmodule biedt alleen promotie en elementair mat in één, geen volledige eindspeltheorie. Er is geen AI-tegenstander of live koppeling met Chess.com.</p></div><div class="panel lesson"><h2>Dagelijkse sessie</h2><ul><li>10 minuten: herhaal fouten.</li><li>15 minuten: gerichte module of toets.</li><li>Speel één rustige rapidpartij op <a href="https://www.chess.com/play/online" target="_blank" rel="noopener noreferrer">Chess.com</a> (bij voorkeur 15+10).</li><li><a href="https://www.chess.com/analysis" target="_blank" rel="noopener noreferrer">Analyseer je partij</a>: kies drie belangrijke momenten. Wat dreigde je tegenstander? Welke zet overwoog je? Wat was beter?</li></ul></div>'}
 history=readLocal();
 render();
 if(owner)sync();
