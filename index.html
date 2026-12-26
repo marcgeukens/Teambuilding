@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#171d1c"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-IgLk1QTydgMSFpMRUpzxf8ZkEvJRyrIDWQMiXKYAJSQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#171d1c"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-WgCpJSo0tmYK/cvQXDdano1HnqiqhTnl04mQXM0z2lg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
 <style>
 
 :root{
@@ -736,7 +736,7 @@ main{max-width:1270px;padding:27px 32px 38px}
 .ridder-analysis label{display:block;margin:10px 0;color:#d5e0d1;font-size:13px}
 .ridder-analysis select{width:100%;margin-top:5px;padding:9px;color:#e5ebe0;background:#29362e;border:1px solid #596b5f;border-radius:4px;font:inherit}
 .ridder-analysis .secondary{margin-top:8px;font-size:13px}
-.ridder-analysis-output{margin-top:10px}
+.ridder-analysis-output{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}
 .ridder-analysis-output:empty{display:none}
 .ridder-settings{margin-top:12px;font-size:12px;color:#a9baaa;display:flex;gap:7px;align-items:center}
 .ridder-settings input{width:auto;accent-color:#83b967}
@@ -987,27 +987,79 @@ function coachFeedback(f,test=false){
  return '<div class="feedback ridder-feedback '+f.cls+'" aria-live="polite"><img class="ridder-face" src="'+COACH_AVATAR+'" alt="" width="104" height="116"><div class="ridder-words"><span class="ridder-name">De Ridder</span><strong>'+esc(f.head)+'</strong>'+esc(f.body)+'</div></div>';
 }
 function materialFor(s,c){return s.b.reduce((total,p)=>total+(p&&type(p)!=='K'?(color(p)===c?1:-1)*val[type(p)]:0),0)}
+/* Een lichte lokale tactiekzoeker: geen API of externe dienst. */
+const RIDDER_MATE=10000;
+function ridderOrder(s,m){return (m.p?val[m.p]*10:0)+(m.ep?10:(val[type(s.b[m.t])]||0)*10)-(val[type(s.b[m.f])]||0)*.05}
+function ridderSearch(s,depth,root,alpha,beta,budget,ply){
+ if(++budget.used>budget.limit||(budget.used%32===0&&Date.now()>budget.deadline))throw budget.stop;
+ const moves=legal(s);
+ if(!moves.length)return {score:inCheck(s)?(s.c===root?-RIDDER_MATE+ply:RIDDER_MATE-ply):0,line:[]};
+ if(depth===0)return {score:materialFor(s,root),line:[]};
+ moves.sort((a,b)=>ridderOrder(s,b)-ridderOrder(s,a));
+ const max=s.c===root;let best={score:max?-Infinity:Infinity,line:[]};
+ for(const m of moves){
+  const child=ridderSearch(play(s,m),depth-1,root,alpha,beta,budget,ply+1);
+  if(max?child.score>best.score:child.score<best.score)best={score:child.score,line:[m,...child.line]};
+  if(max)alpha=Math.max(alpha,best.score);else beta=Math.min(beta,best.score);
+  if(alpha>=beta)break;
+ }
+ return best;
+}
+function ridderCompare(root,moves,limit=4500){
+ const budget={used:0,limit,deadline:Date.now()+750,stop:{}};
+ let last=null;
+ // Only use a depth if ALL candidates finished at that same depth.
+ for(let depth=1;depth<=5;depth++){
+  try{
+   const results=moves.map(m=>ridderSearch(play(root,m),depth,root.c,-Infinity,Infinity,budget,1));
+   last={depth:depth+1,results,nodes:budget.used};
+   if(results.every(r=>Math.abs(r.score)>9000))break;
+  }catch(e){if(e!==budget.stop)throw e;break}
+ }
+ return last;
+}
+function ridderLine(root,moves){
+ let pos=root;return moves.map(m=>{const desc=(pos.c==='w'?'Wit':'Zwart')+': '+describem(pos,m);pos=play(pos,m);return desc}).join(' · ');
+}
+function ridderVerdict(root,res,before,m){
+ const final=res.line.reduce((pos,next)=>play(pos,next),play(root,m));
+ if(!inCheck(final)&&!legal(final).length)return 'Deze berekende reeks eindigt in pat: remise.';
+ if(res.score>9000)return 'In deze berekening kan jouw kleur mat afdwingen.';
+ if(res.score<-9000)return 'Pas op: in deze berekening kan de tegenstander mat afdwingen.';
+ const diff=res.score-before;
+ return diff===0?'Na de berekende reeks blijft je materiaalbalans gelijk.':diff>0?'Na de berekende reeks sta je '+diff+' materiaalpunt'+(diff===1?'':'en')+' beter dan voordien.':'Na de berekende reeks sta je '+(-diff)+' materiaalpunt'+(diff===-1?'':'en')+' slechter dan voordien.';
+}
 function ridderAnalyse(q,choice){
  const root=parse(q.fen),m=move(root,choice);if(!m)return 'Dat is geen legale zet in deze stelling.';
  const after=play(root,m),replies=legal(after),before=materialFor(root,root.c),gain=materialFor(after,root.c)-before;
  const out=[describem(root,m)+'. '+(q.answers.includes(choice)?'Deze zet voldoet aan de opdracht.':'Deze zet is niet opgenomen als oplossing van deze opdracht.')];
- if(!replies.length){out.push(inCheck(after)?'Schaakmat: de tegenstander heeft geen legale verdediging.':'Pat: de tegenstander heeft geen legale zet, maar staat niet schaak.');return out.join(' ')}
+ if(!replies.length){out.push(inCheck(after)?'Schaakmat: de tegenstander heeft geen legale verdediging.':'Pat: de tegenstander heeft geen legale zet, maar staat niet schaak.');return out.join('\n\n')}
  if(inCheck(after))out.push('Je geeft schaak. De tegenstander heeft '+replies.length+' legale '+(replies.length===1?'verdediging':'verdedigingen')+'.');
  if(gain>0)out.push('Direct win je '+gain+' '+(gain===1?'materiaalpunt':'materiaalpunten')+'.');
  const hits=replies.map(r=>({r,score:materialFor(play(after,r),root.c)-before})).sort((a,b)=>a.score-b.score);
- const worst=hits[0]; const lost=gain-worst.score;
- if(lost>0)out.push('Let op: '+describem(after,worst.r)+' kan onmiddellijk '+lost+' '+(lost===1?'materiaalpunt':'materiaalpunten')+' kosten.');
- else out.push('De tegenstander heeft geen directe zet waarmee hij materiaal terugwint.');
- if(worst.score<0)out.push('Na die directe reactie sta je '+(-worst.score)+' materiaalpunten slechter dan vóór je zet.');
- out.push('Dit is een korte controle van één zet en de onmiddellijke antwoorden, geen volledige partijberekening.');
- return out.join(' ');
+ const worst=hits[0],lost=gain-worst.score;
+ if(lost>0)out.push('Let op: '+describem(after,worst.r)+' kan onmiddellijk '+lost+' materiaalpunt'+(lost===1?'':'en')+' kosten. Controleer ook of jij daarop kunt terugnemen.');
+ const example=choice!==q.answers[0]?move(root,q.answers[0]):null;
+ const result=ridderCompare(root,example?[m,example]:[m]);
+ if(result){
+  let a=result.results[0];
+  out.push('Jouw zet, bekeken tot '+result.depth+' zetten (wit en zwart tellen elk apart):\n'+ridderLine(root,[m,...a.line])+'\n'+ridderVerdict(root,a,before,m));
+  if(example){let b=result.results[1];out.push('Voorbeeldoplossing uit de les:\n'+ridderLine(root,[example,...b.line])+'\n'+ridderVerdict(root,b,before,example));}
+ }
+ out.push('Ik beoordeel vooral mat en materiaal. Langere combinaties, strategische voordelen en andere remiseregels kan ik missen.');
+ return out.join('\n\n');
 }
 function ridderAnalysisHTML(q){
  if(!ridderEnabled())return '';
  const root=parse(q.fen),moves=legal(root).sort((a,b)=>Number(q.answers.includes(code(b)))-Number(q.answers.includes(code(a))));
- return '<details class="ridder-analysis"><summary>Vergelijk een andere zet met De Ridder</summary><p>Kies een zet uit de oorspronkelijke stelling. Ik controleer wat je wint, of je schaak geeft en wat de tegenstander meteen kan terugwinnen.</p><label>Welke zet wil je bekijken?<select id="ridderMove">'+moves.map(m=>'<option value="'+esc(code(m))+'">'+esc(describem(root,m))+'</option>').join('')+'</select></label>'+btn('ridderAnalyse','Bekijk die zet','secondary')+'<p class="ridder-analysis-output" id="ridderOutput" aria-live="polite"></p></details>';
+ return '<details class="ridder-analysis"><summary>Vergelijk een andere zet met De Ridder</summary><p>Kies een zet uit de oorspronkelijke stelling. Ik reken een korte reeks zetten door en vergelijk die met de voorbeeldoplossing.</p><label>Welke zet wil je bekijken?<select id="ridderMove">'+moves.map(m=>'<option value="'+esc(code(m))+'">'+esc(describem(root,m))+'</option>').join('')+'</select></label>'+btn('ridderAnalyse','Bekijk die zet','secondary')+'<p class="ridder-analysis-output" id="ridderOutput" aria-live="polite"></p></details>';
 }
-function bindRidderAnalysis(){bind('ridderAnalyse',()=>{let choice=$('#ridderMove')?.value;if(solved&&!isTest()&&ridderEnabled()&&choice)$('#ridderOutput').textContent=ridderAnalyse(current(),choice)})}
+function bindRidderAnalysis(){bind('ridderAnalyse',()=>{
+ const choice=$('#ridderMove')?.value;if(!solved||isTest()||!ridderEnabled()||!choice)return;
+ const q=current(),output=$('#ridderOutput'),button=$('#ridderAnalyse');
+ output.textContent='Even de zetten doorrekenen…';button.disabled=true;
+ setTimeout(()=>{if(!output.isConnected)return;try{output.textContent=ridderAnalyse(q,choice)}catch{output.textContent='Deze zet kon ik niet goed doorrekenen. Probeer een andere zet.'}finally{button.disabled=false}},30);
+})}
 
 function coachHTML(){return '<section class="coach"><button class="coach-toggle" id="coachToggle" aria-expanded="false" aria-controls="coachTip"><img class="coach-portrait" src="'+COACH_AVATAR+'" alt="" width="112" height="110"><span class="coach-copy"><strong>De Ridder</strong><small>Klaar voor je volgende zet? Ik help je op weg.</small></span><span class="coach-chevron" aria-hidden="true">+</span></button><div class="coach-tip" id="coachTip" hidden aria-live="polite"></div></section>'}
 function coachAdvice(){
@@ -1217,7 +1269,7 @@ function guidePage(){
  bindBoard();bind('auto',()=>{if(!end)submitMove(move(position,step[0]))});bind('back',()=>{if(!guideIndex)return;guideIndex--;position=parse(START);last=[];for(let i=0;i<guideIndex;i++){let m=move(position,guide.line[i][0]);position=play(position,m);last=[m.f,m.t]}feedback=null;selected=-1;guidePage()});bind('restart',()=>startGuide(guides.indexOf(guide)));bind('backOpening',()=>go('openings'));
 }
 
-const defaultNews={"updated":"2026-12-26","articles":[{"region":"local","date":"2026-12-17","section":"Turnhout","title":"Vandaag kerstschaak in Turnhout","summary":"Op 26 december organiseert Jeugdschaak Turnhout zijn zestiende open kerstschaaktoernooi. Zeven ronden, met reeksen voor jeugd en volwassenen. Raadpleeg de organisator voor de praktische informatie.","source":"Schaakliga Antwerpen","url":"https://www.schaakliga-antwerpen.be/16de-open-kerstschaaktoernooi-js-turnhout/"},{"date":"2026-12-21","section":"België","title":"Het Belgisch kampioenschap komt naar Mechelen","summary":"De Koninklijke Mechelse Schaakkring organiseert het BK van 2027. De officiële toernooisite is online; de praktische inschrijvingsinformatie volgt.","source":"Koninklijke Belgische Schaakbond","url":"https://blog.frbe-kbsb-ksb.be/nl/blog/website-belgisch-kampioenschap-schaken-2027-staat-online/","region":"local"},{"region":"local","date":"2026-10-26","section":"Mechelen · jeugd","title":"De eerste toernooistap in Mechelen","summary":"Op 17 januari 2027 staat een stapjestoernooi voor jonge schakers op het programma. Een laagdrempelige manier om de stap van de schaakles naar echte partijen te zetten.","source":"Koninklijke Mechelse Schaakkring","url":"https://www.kmsk.eu/jeugd/jeugdtoernooien/stapjestoernooi"},{"date":"2026-12-14","section":"Wereldkampioenschappen","title":"Vijf dagen topschaak in Istanbul","summary":"Van 26 tot en met 30 december strijden de beste snelschakers om vier wereldtitels. Eerst rapid, daarna blitz. Een mooie gelegenheid om te zien hoe topspelers ook onder tijdsdruk blijven opletten voor dreigingen.","source":"FIDE","url":"https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/","extra":{"label":"Wie doet er mee?","url":"https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields"},"region":"world"},{"date":"2026-12-10","section":"Wereldkampioen","title":"Een nieuwe naam op de schaaktroon: Sindarov","summary":"De 21-jarige Javokhir Sindarov versloeg Gukesh in het WK met 7½–5½. De laatste partij eindigde in remise na een spannende strijd. Speel die partij eens na: zoek een moment waarop je met wit of zwart zelf anders zou hebben gespeeld.","source":"FIDE","url":"https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/","extra":{"label":"Speel partij 13 na","url":"https://worldchampionship.fide.com/game13"},"region":"world"},{"date":"2026-12-01","section":"Jeugdschaak","title":"Van het schoolbord naar het WK","summary":"Zestien schoolteams spelen van 25 tot en met 30 december in Istanbul hun wereldfinale, in hetzelfde complex als de rapid- en blitzkampioenschappen van de grootmeesters. Zo komen de toekomstige en huidige sterren letterlijk samen.","source":"FIDE","url":"https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/","region":"world"}]};
+const defaultNews={"updated":"2026-12-26","articles":[{"date":"2026-12-21","section":"België","title":"Het Belgisch kampioenschap komt naar Mechelen","summary":"De Koninklijke Mechelse Schaakkring organiseert het BK van 2027. De officiële toernooisite is online; de praktische inschrijvingsinformatie volgt.","source":"Koninklijke Belgische Schaakbond","url":"https://blog.frbe-kbsb-ksb.be/nl/blog/website-belgisch-kampioenschap-schaken-2027-staat-online/","region":"local"},{"region":"local","date":"2026-12-24","section":"Belgische competitie","title":"De nieuwe kalender van de interclubs is bekend","summary":"Op 26 september 2027 begint het nieuwe seizoen van de nationale interclubs. Wil je ooit in een echte ploeg tegen andere clubs spelen? Nu weet je wanneer het volgende seizoen begint.","source":"Koninklijke Belgische Schaakbond","url":"https://blog.frbe-kbsb-ksb.be/nl/blog/data-van-de-belgische-interclubs-van-seizoen-2026-2027-2/"},{"region":"local","date":"2026-12-26","section":"Toernooitip · Gent","title":"Begin het schaakjaar met rapid in Gent","summary":"Op 2 en 3 januari vindt de vierde Ladies Open plaats: vijf rapidronden voor schaaksters. De speelduur is 45 minuten per speler, met 10 seconden extra per zet. Dezelfde club organiseert dat weekend ook een C&D-toernooi.","source":"Koninklijke Gentse Schaakkring","url":"https://kgsrl.be/","extra":{"label":"Reglement Ladies Open","url":"https://kgsrl.be/bflo/2627/log27_index.html"}},{"date":"2026-12-14","section":"Wereldkampioenschappen","title":"Vijf dagen topschaak in Istanbul","summary":"Van 26 tot en met 30 december strijden de beste snelschakers om vier wereldtitels. Eerst rapid, daarna blitz. Een mooie gelegenheid om te zien hoe topspelers ook onder tijdsdruk blijven opletten voor dreigingen.","source":"FIDE","url":"https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/","extra":{"label":"Wie doet er mee?","url":"https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields"},"region":"world"},{"date":"2026-12-10","section":"Wereldkampioen","title":"Een nieuwe naam op de schaaktroon: Sindarov","summary":"De 21-jarige Javokhir Sindarov versloeg Gukesh in het WK met 7½–5½. De laatste partij eindigde in remise na een spannende strijd. Speel die partij eens na: zoek een moment waarop je met wit of zwart zelf anders zou hebben gespeeld.","source":"FIDE","url":"https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/","extra":{"label":"Speel partij 13 na","url":"https://worldchampionship.fide.com/game13"},"region":"world"},{"date":"2026-12-01","section":"Jeugdschaak","title":"Van het schoolbord naar het WK","summary":"Zestien schoolteams spelen van 25 tot en met 30 december in Istanbul hun wereldfinale, in hetzelfde complex als de rapid- en blitzkampioenschappen van de grootmeesters. Zo komen de toekomstige en huidige sterren letterlijk samen.","source":"FIDE","url":"https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/","region":"world"}]};
 let newsData=defaultNews,newsLoaded=false,newsLoading=false;
 function safeNewsUrl(url){try{let u=new URL(url);return u.protocol==='https:'?u.href:''}catch{return ''}}
 function cleanNews(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.updated)||!Array.isArray(d.articles)||!d.articles.length)throw Error('Ongeldige nieuwseditie');return {updated:d.updated,articles:d.articles.filter(a=>a&&typeof a.title==='string'&&typeof a.summary==='string'&&typeof a.section==='string'&&typeof a.source==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date)&&safeNewsUrl(a.url)).slice(0,20)}}
@@ -1226,7 +1278,7 @@ function newsLink(url,label){let safe=safeNewsUrl(url);return safe?'<a href="'+e
 function newsArticle(a,lead=false){return '<article class="news-article '+(lead?'news-lead':'')+'"><div class="news-meta">'+esc(a.section)+' <span>·</span> '+esc(newsDate(a.date))+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p><div class="news-links">'+newsLink(a.url,a.source)+(a.extra?newsLink(a.extra.url,a.extra.label):'')+'</div></article>'}
 function newsPage(){
  let d=newsData,articles=d.articles;
- $('#main').innerHTML='<div class="news-page"><header class="news-masthead"><h1>Schaaknieuws</h1><p>Bijgewerkt op '+esc(newsDate(d.updated))+'</p></header><div class="news-layout"><section class="news-feed">'+[['local','Dichtbij — Antwerpen, Vlaanderen en België'],['world','Internationaal']].map(([region,label])=>'<h2 class="news-region">'+label+'</h2>'+articles.filter(a=>(a.region==='local'?'local':'world')===region).map((a,i)=>newsArticle(a,i===0)).join('')).join('')+'</section><aside class="news-aside"><section><h2>Volg het schaken</h2><ul><li>'+newsLink('https://www.fide.com/news/','FIDE')+'</li><li>'+newsLink('https://www.chess.com/news','Chess.com')+'</li><li>'+newsLink('https://blog.frbe-kbsb-ksb.be/','Belgische Schaakbond')+'</li><li>'+newsLink('https://www.schaakliga-antwerpen.be/','Schaakliga Antwerpen')+'</li></ul></section><section class="news-tip"><h2>Zelf aan zet</h2><p>Kijk een grootmeesterpartij na en probeer vóór elke zet zelf een goede zet te vinden.</p><button id="newsTrain" class="secondary">Terug naar je eigen training</button></section></aside></div></div>';
+ $('#main').innerHTML='<div class="news-page"><header class="news-masthead"><h1>Schaaknieuws</h1><p>Bijgewerkt op '+esc(newsDate(d.updated))+'</p></header><div class="news-layout"><section class="news-feed">'+[['local','België'],['world','Internationaal']].map(([region,label])=>'<h2 class="news-region">'+label+'</h2>'+articles.filter(a=>(a.region==='local'?'local':'world')===region).map((a,i)=>newsArticle(a,i===0)).join('')).join('')+'</section><aside class="news-aside"><section><h2>Volg het schaken</h2><ul><li>'+newsLink('https://www.fide.com/news/','FIDE')+'</li><li>'+newsLink('https://www.chess.com/news','Chess.com')+'</li><li>'+newsLink('https://blog.frbe-kbsb-ksb.be/','Belgische Schaakbond')+'</li><li>'+newsLink('https://www.fefb.net/','Franstalige schaakfederatie')+'</li></ul></section><section class="news-tip"><h2>Zelf aan zet</h2><p>Kijk een grootmeesterpartij na en probeer vóór elke zet zelf een goede zet te vinden.</p><button id="newsTrain" class="secondary">Terug naar je eigen training</button></section></aside></div></div>';
  bind('newsTrain',()=>go('home'));
  if(!newsLoaded&&!newsLoading&&typeof location!=='undefined'&&location.protocol!=='file:'&&typeof fetch==='function'){
   newsLoading=true;fetch('./news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{let validated=cleanNews(data);if(validated.articles.length)newsData=validated;}).catch(()=>{}).finally(()=>{newsLoaded=true;newsLoading=false;if(view==='news')newsPage()})
