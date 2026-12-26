@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#171d1c"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-MXazYexQXIPp8QFxLm2CBMJy/ofnTeyH5n7eDnoAj/w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#171d1c"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rrsoralrmfvqnvxsoxie.supabase.co; script-src 'self' 'sha256-5MNhTwGZBO7t/1DFrMd8cCWKtBQnQZ5pmc2RhSBmtpM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Schaakacademie — Leren en trainen</title>
 <style>
 
 :root{
@@ -1208,9 +1208,9 @@ function duelFeedback(d){
   if(d.over.winner)return {cls:'bad',mood:'reassure',head:'Goed gevochten.',body:d.over.reason+' Probeer gerust opnieuw of kies een rustiger niveau.'};
   return {cls:'',mood:'reassure',head:d.over.error?'Partij onderbroken':'Remise',body:d.over.reason};
  }
- if(d.pos.c!==d.human)return {cls:'',mood:'think',head:'Even denken…',body:'Ik bekijk mijn mogelijkheden.'};
+ if(d.pos.c!==d.human)return {cls:'',mood:'think',head:'Ik denk na…',body:''};
  const previous=d.moves.at(-1),check=inCheck(d.pos);
- return {cls:check?'warning':'',mood:check?'think':'rest',head:check?'Je staat schaak!':'Jouw zet.',body:(previous&&previous.color!==d.human?'Ik speelde '+previous.text+'. ':'')+(check?'Bescherm eerst je koning.':'Neem rustig je tijd.')};
+ return {cls:check?'warning':'',mood:check?'think':'rest',head:check?'Je staat schaak!':previous?'Jouw zet.':'Jij begint.',body:(previous&&previous.color!==d.human?'Ik speelde '+previous.text+'.':'')};
 }
 function duelPage(){
  if(!duel){
@@ -1234,7 +1234,7 @@ function coachHTML(){return '<section class="coach"><button class="coach-toggle"
 function coachAdvice(){
  let r=suggest(),p=levelProfile(),errors=all.filter(q=>history.attempts[q.id]&&!history.attempts[q.id].last),today=experience().today;
  let first=errors.length?{title:'Een tweede kans',body:'Herbekijk een paar stellingen waarop je vastliep. Kijk wat de tegenstander kon dreigen en probeer een andere zet.',label:'Herhaal mijn fouten',run:review}:{title:'Waar beginnen we?',body:p.available?'Oefen '+r.m.short.toLowerCase()+'. Dat helpt je verder op weg naar '+p.next.name+'.':'Hou je basis scherp. Een gemengde training helpt je de patronen zelf te herkennen.',label:'Oefen 5 stellingen',run:()=>startPersonal(5)};
- return [first,{title:'Kijk vóór je zet',body:r.m.tip+' Neem rustig je tijd.',label:'Oefen dit thema',run:()=>{active=r.id;start('practice',personalSet(r.id,5))}},{title:'Neem het mee naar je partij',body:'Speel één rustige rapidpartij (15+10) op Chess.com. Bekijk achteraf drie momenten waarop je anders had kunnen spelen.',url:'https://www.chess.com/play/online'},{title:today?'Je hebt vandaag geoefend':'Kleine stappen',body:today?'Je verdiende vandaag '+fmt(today)+' ervaringspunten. Een korte herhaling morgen helpt om het patroon te onthouden.':'Vijf aandachtige stellingen zijn waardevoller dan twintig overhaaste zetten. Begin klein.',label:'Bekijk mijn voortgang',run:()=>go('progress')}]
+ return [first,{title:'Kijk vóór je zet',body:r.m.tip,label:'Oefen dit thema',run:()=>{active=r.id;start('practice',personalSet(r.id,5))}},{title:'Neem het mee naar je partij',body:'Speel één rustige rapidpartij (15+10) op Chess.com. Bekijk achteraf drie momenten waarop je anders had kunnen spelen.',url:'https://www.chess.com/play/online'},{title:today?'Je hebt vandaag geoefend':'Kleine stappen',body:today?'Je verdiende vandaag '+fmt(today)+' ervaringspunten. Een korte herhaling morgen helpt om het patroon te onthouden.':'Vijf aandachtige stellingen zijn waardevoller dan twintig overhaaste zetten. Begin klein.',label:'Bekijk mijn voortgang',run:()=>go('progress')}]
 }
 function bindCoach(){
  let box=$('#coachTip'),toggle=$('#coachToggle'),i=0;
