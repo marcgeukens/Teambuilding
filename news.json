@@ -2,15 +2,6 @@
   "updated": "2026-12-26",
   "articles": [
     {
-      "region": "local",
-      "date": "2026-12-17",
-      "section": "Turnhout",
-      "title": "Vandaag kerstschaak in Turnhout",
-      "summary": "Op 26 december organiseert Jeugdschaak Turnhout zijn zestiende open kerstschaaktoernooi. Zeven ronden, met reeksen voor jeugd en volwassenen. Raadpleeg de organisator voor de praktische informatie.",
-      "source": "Schaakliga Antwerpen",
-      "url": "https://www.schaakliga-antwerpen.be/16de-open-kerstschaaktoernooi-js-turnhout/"
-    },
-    {
       "date": "2026-12-21",
       "section": "België",
       "title": "Het Belgisch kampioenschap komt naar Mechelen",
@@ -21,12 +12,25 @@
     },
     {
       "region": "local",
-      "date": "2026-10-26",
-      "section": "Mechelen · jeugd",
-      "title": "De eerste toernooistap in Mechelen",
-      "summary": "Op 17 januari 2027 staat een stapjestoernooi voor jonge schakers op het programma. Een laagdrempelige manier om de stap van de schaakles naar echte partijen te zetten.",
-      "source": "Koninklijke Mechelse Schaakkring",
-      "url": "https://www.kmsk.eu/jeugd/jeugdtoernooien/stapjestoernooi"
+      "date": "2026-12-24",
+      "section": "Belgische competitie",
+      "title": "De nieuwe kalender van de interclubs is bekend",
+      "summary": "Op 26 september 2027 begint het nieuwe seizoen van de nationale interclubs. Wil je ooit in een echte ploeg tegen andere clubs spelen? Nu weet je wanneer het volgende seizoen begint.",
+      "source": "Koninklijke Belgische Schaakbond",
+      "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/data-van-de-belgische-interclubs-van-seizoen-2026-2027-2/"
+    },
+    {
+      "region": "local",
+      "date": "2026-12-26",
+      "section": "Toernooitip · Gent",
+      "title": "Begin het schaakjaar met rapid in Gent",
+      "summary": "Op 2 en 3 januari vindt de vierde Ladies Open plaats: vijf rapidronden voor schaaksters. De speelduur is 45 minuten per speler, met 10 seconden extra per zet. Dezelfde club organiseert dat weekend ook een C&D-toernooi.",
+      "source": "Koninklijke Gentse Schaakkring",
+      "url": "https://kgsrl.be/",
+      "extra": {
+        "label": "Reglement Ladies Open",
+        "url": "https://kgsrl.be/bflo/2627/log27_index.html"
+      }
     },
     {
       "date": "2026-12-14",
