@@ -2,46 +2,66 @@
   "updated": "2026-12-26",
   "articles": [
     {
-      "date":"2026-12-14",
-      "section":"Wereldkampioenschappen",
-      "title":"Vijf dagen topschaak in Istanbul",
-      "summary":"Van 26 tot en met 30 december strijden de beste snelschakers om vier wereldtitels. Eerst rapid, daarna blitz. Een mooie gelegenheid om te zien hoe topspelers ook onder tijdsdruk blijven opletten voor dreigingen.",
-      "source":"FIDE",
-      "url":"https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/",
-      "extra":{"label":"Wie doet er mee?","url":"https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields"}
+      "region": "local",
+      "date": "2026-12-17",
+      "section": "Turnhout",
+      "title": "Vandaag kerstschaak in Turnhout",
+      "summary": "Op 26 december organiseert Jeugdschaak Turnhout zijn zestiende open kerstschaaktoernooi. Zeven ronden, met reeksen voor jeugd en volwassenen. Raadpleeg de organisator voor de praktische informatie.",
+      "source": "Schaakliga Antwerpen",
+      "url": "https://www.schaakliga-antwerpen.be/16de-open-kerstschaaktoernooi-js-turnhout/"
     },
     {
-      "date":"2026-12-21",
-      "section":"België",
-      "title":"Het Belgisch kampioenschap komt naar Mechelen",
-      "summary":"De Koninklijke Mechelse Schaakkring organiseert het BK van 2027. De officiële toernooisite is online; de praktische inschrijvingsinformatie volgt.",
-      "source":"Koninklijke Belgische Schaakbond",
-      "url":"https://blog.frbe-kbsb-ksb.be/blog/2027-belgian-chess-championship-website-now-live/"
+      "date": "2026-12-21",
+      "section": "België",
+      "title": "Het Belgisch kampioenschap komt naar Mechelen",
+      "summary": "De Koninklijke Mechelse Schaakkring organiseert het BK van 2027. De officiële toernooisite is online; de praktische inschrijvingsinformatie volgt.",
+      "source": "Koninklijke Belgische Schaakbond",
+      "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/website-belgisch-kampioenschap-schaken-2027-staat-online/",
+      "region": "local"
     },
     {
-      "date":"2026-12-10",
-      "section":"Wereldkampioen",
-      "title":"Een nieuwe naam op de schaaktroon: Sindarov",
-      "summary":"De 21-jarige Javokhir Sindarov versloeg Gukesh in het WK met 7½–5½. De laatste partij eindigde in remise na een spannende strijd. Speel die partij eens na: zoek een moment waarop je met wit of zwart zelf anders zou hebben gespeeld.",
-      "source":"FIDE",
-      "url":"https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/",
-      "extra":{"label":"Speel partij 13 na","url":"https://worldchampionship.fide.com/game13"}
+      "region": "local",
+      "date": "2026-10-26",
+      "section": "Mechelen · jeugd",
+      "title": "De eerste toernooistap in Mechelen",
+      "summary": "Op 17 januari 2027 staat een stapjestoernooi voor jonge schakers op het programma. Een laagdrempelige manier om de stap van de schaakles naar echte partijen te zetten.",
+      "source": "Koninklijke Mechelse Schaakkring",
+      "url": "https://www.kmsk.eu/jeugd/jeugdtoernooien/stapjestoernooi"
     },
     {
-      "date":"2026-12-04",
-      "section":"Nederland",
-      "title":"Zelf schaken in Wijk aan Zee",
-      "summary":"Tata Steel breidt het programma voor liefhebbers uit: op 23 januari 2027 is er een nieuw blitztoernooi en op 30 januari volgt rapid. Ook zonder grootmeestertitel kun je zo deelnemen aan het schaakfeest.",
-      "source":"Tata Steel Chess",
-      "url":"https://tatasteelchess.com/en/news-media/tata-steel-chess-tournament-2027-expands-programme-new-blitz-tournament"
+      "date": "2026-12-14",
+      "section": "Wereldkampioenschappen",
+      "title": "Vijf dagen topschaak in Istanbul",
+      "summary": "Van 26 tot en met 30 december strijden de beste snelschakers om vier wereldtitels. Eerst rapid, daarna blitz. Een mooie gelegenheid om te zien hoe topspelers ook onder tijdsdruk blijven opletten voor dreigingen.",
+      "source": "FIDE",
+      "url": "https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/",
+      "extra": {
+        "label": "Wie doet er mee?",
+        "url": "https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields"
+      },
+      "region": "world"
     },
     {
-      "date":"2026-12-01",
-      "section":"Jeugdschaak",
-      "title":"Van het schoolbord naar het WK",
-      "summary":"Zestien schoolteams spelen van 25 tot en met 30 december in Istanbul hun wereldfinale, in hetzelfde complex als de rapid- en blitzkampioenschappen van de grootmeesters. Zo komen de toekomstige en huidige sterren letterlijk samen.",
-      "source":"FIDE",
-      "url":"https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/"
+      "date": "2026-12-10",
+      "section": "Wereldkampioen",
+      "title": "Een nieuwe naam op de schaaktroon: Sindarov",
+      "summary": "De 21-jarige Javokhir Sindarov versloeg Gukesh in het WK met 7½–5½. De laatste partij eindigde in remise na een spannende strijd. Speel die partij eens na: zoek een moment waarop je met wit of zwart zelf anders zou hebben gespeeld.",
+      "source": "FIDE",
+      "url": "https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/",
+      "extra": {
+        "label": "Speel partij 13 na",
+        "url": "https://worldchampionship.fide.com/game13"
+      },
+      "region": "world"
+    },
+    {
+      "date": "2026-12-01",
+      "section": "Jeugdschaak",
+      "title": "Van het schoolbord naar het WK",
+      "summary": "Zestien schoolteams spelen van 25 tot en met 30 december in Istanbul hun wereldfinale, in hetzelfde complex als de rapid- en blitzkampioenschappen van de grootmeesters. Zo komen de toekomstige en huidige sterren letterlijk samen.",
+      "source": "FIDE",
+      "url": "https://www.fide.com/wstc-2026-grand-final-heads-to-istanbul/",
+      "region": "world"
     }
   ]
 }
